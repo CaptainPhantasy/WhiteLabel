@@ -1,0 +1,5700 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "version": "ORGANIZATION",
+    "title": "Organization API",
+    "x-swagger-net-version": "8.4.19.001"
+  },
+  "host": "api.courtreserve.com",
+  "schemes": [
+    "https",
+    "http"
+  ],
+  "paths": {
+    "/api/v1/membershiptype/get": {
+      "get": {
+        "tags": [
+          "Membership Type"
+        ],
+        "summary": "This service returns a list of membership types",
+        "operationId": "MembershipType_Get",
+        "consumes": [],
+        "produces": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "membershipTypeId",
+            "in": "query",
+            "description": "Retrieve membership types by membership type Id",
+            "required": false,
+            "type": "integer",
+            "format": "int64"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/GenericEnterpriseApiResponseOfListOfMembershipTypeInfoDto"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/membershiptype/create": {
+      "post": {
+        "tags": [
+          "Membership Type"
+        ],
+        "summary": "This service allows you to create a new membership type",
+        "operationId": "MembershipType_Create",
+        "consumes": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml",
+          "application/x-www-form-urlencoded"
+        ],
+        "produces": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "data",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/MembershipTypeCreateDto"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/GenericEnterpriseApiResponseOfMembershipTypeInfoDto"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/membershiptype/update": {
+      "put": {
+        "tags": [
+          "Membership Type"
+        ],
+        "summary": "This service allows you to make changes to a membership type",
+        "operationId": "MembershipType_Update",
+        "consumes": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml",
+          "application/x-www-form-urlencoded"
+        ],
+        "produces": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "data",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/MembershipTypeEditDto"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/GenericEnterpriseApiResponseOfMembershipTypeInfoDto"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/membershiptype/delete": {
+      "delete": {
+        "tags": [
+          "Membership Type"
+        ],
+        "summary": "This service allows you to delete a membership type",
+        "operationId": "MembershipType_Delete",
+        "consumes": [],
+        "produces": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "membershipTypeId",
+            "in": "query",
+            "description": "The membership type Id that you are deleting",
+            "required": true,
+            "type": "integer",
+            "format": "int64"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/GenericEnterpriseApiResponseOfString"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/family/get": {
+      "get": {
+        "tags": [
+          "Family"
+        ],
+        "summary": "This service returns a list of families",
+        "operationId": "Family_Get",
+        "consumes": [],
+        "produces": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "organizationMemberFamilyId",
+            "in": "query",
+            "description": "Retrieve families by organization member family Id",
+            "required": false,
+            "type": "integer",
+            "format": "int64"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/GenericEnterpriseApiResponseOfListOfFamilyInfoApiDto"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/family/create": {
+      "post": {
+        "tags": [
+          "Family"
+        ],
+        "summary": "This service allows you to create a new family",
+        "operationId": "Family_Create",
+        "consumes": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml",
+          "application/x-www-form-urlencoded"
+        ],
+        "produces": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "data",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/FamilyCreateDto"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/GenericEnterpriseApiResponseOfFamilyCreateResponseDto"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/family/update": {
+      "put": {
+        "tags": [
+          "Family"
+        ],
+        "summary": "This service allows you to make changes to a family",
+        "operationId": "Family_Update",
+        "consumes": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml",
+          "application/x-www-form-urlencoded"
+        ],
+        "produces": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "data",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/FamilyUpdateDto"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/GenericEnterpriseApiResponseOfString"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/family/delete": {
+      "delete": {
+        "tags": [
+          "Family"
+        ],
+        "summary": "This service allows you to delete a family",
+        "operationId": "Family_Delete",
+        "consumes": [],
+        "produces": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "organizationMemberFamilyId",
+            "in": "query",
+            "description": "The organization member family id that you are deleting",
+            "required": true,
+            "type": "integer",
+            "format": "int64"
+          },
+          {
+            "name": "removeUpcomingReservations",
+            "in": "query",
+            "description": "Set it to true, if you desire to delete upcoming reservations and events of member you are deleting(default value = true).",
+            "required": false,
+            "type": "boolean",
+            "default": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/GenericEnterpriseApiResponseOfString"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/member/get": {
+      "get": {
+        "tags": [
+          "Member"
+        ],
+        "summary": "This service returns a list of members",
+        "operationId": "Member_Get",
+        "consumes": [],
+        "produces": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "pageSize",
+            "in": "query",
+            "description": "Retrieve members by organization member family Id",
+            "required": false,
+            "type": "integer",
+            "format": "int32",
+            "default": 100
+          },
+          {
+            "name": "pageNumber",
+            "in": "query",
+            "description": "Retrieve members by organization member family Id",
+            "required": false,
+            "type": "integer",
+            "format": "int32",
+            "default": 1
+          },
+          {
+            "name": "organizationMemberId",
+            "in": "query",
+            "description": "Retrieve members by organization member Id",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "organizationMemberFamilyId",
+            "in": "query",
+            "description": "Retrieve members by organization member family Id",
+            "required": false,
+            "type": "integer",
+            "format": "int64"
+          },
+          {
+            "name": "includeUserDefinedFields",
+            "in": "query",
+            "required": false,
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "name": "includeRatings",
+            "in": "query",
+            "required": false,
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "name": "createdDateTimeStart",
+            "in": "query",
+            "description": "Filter members created on or after this local date and time. Must be in 'yyyy-MM-ddTHH:mm:ss' format. The range between createdFrom and createdTo cannot exceed 30 days.",
+            "required": false,
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "name": "createdDateTimeEnd",
+            "in": "query",
+            "description": "Filter members created on or before this local date and time. Must be in 'yyyy-MM-ddTHH:mm:ss' format. The range between createdFrom and createdTo cannot exceed 30 days.",
+            "required": false,
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "name": "createdOrUpdatedFrom",
+            "in": "query",
+            "description": "Filters members who were either created or updated on or after this local datetime.\r\nFormat: yyyy-MM-ddTHH:mm:ss. The range between this and 'createdOrUpdatedTo' must not exceed 30 days.",
+            "required": false,
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "name": "createdOrUpdatedTo",
+            "in": "query",
+            "description": "Filters members who were either created or updated on or before this local datetime.\r\nFormat: yyyy-MM-ddTHH:mm:ss. The range between this and 'createdOrUpdatedFrom' must not exceed 30 days.",
+            "required": false,
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "name": "email",
+            "in": "query",
+            "description": "Filters members by their email address. Matching is not case-insensitive and does not support partial matches.\r\nExample: \"user@example.com\"",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "phonenumber",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/GenericEnterpriseApiResponseOfMemberGetResponse"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/member/create": {
+      "post": {
+        "tags": [
+          "Member"
+        ],
+        "summary": "This service allows you to create a new member",
+        "operationId": "Member_Create",
+        "consumes": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml",
+          "application/x-www-form-urlencoded"
+        ],
+        "produces": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "data",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/MemberCreateDto"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/GenericEnterpriseApiResponseOfMemberCreateResponseDto"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/member/delete": {
+      "delete": {
+        "tags": [
+          "Member"
+        ],
+        "summary": "This service allows you to delete a member",
+        "operationId": "Member_Delete",
+        "consumes": [],
+        "produces": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "organizationMemberId",
+            "in": "query",
+            "description": "The organization member id of member you are deleting",
+            "required": true,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "removeUpcomingReservations",
+            "in": "query",
+            "description": "Set it to true, if you desire to delete upcoming reservations and events of member you are deleting(default value = true).",
+            "required": false,
+            "type": "boolean",
+            "default": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/GenericEnterpriseApiResponseOfString"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/member/update": {
+      "put": {
+        "tags": [
+          "Member"
+        ],
+        "summary": "This service allows you to make changes to a member",
+        "operationId": "Member_Update",
+        "consumes": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml",
+          "application/x-www-form-urlencoded"
+        ],
+        "produces": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "data",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/MemberUpdateDto"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/GenericEnterpriseApiResponseOfString"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/member/detachfromfamily": {
+      "post": {
+        "tags": [
+          "Member"
+        ],
+        "summary": "This service allows you to detach a member from a family",
+        "operationId": "Member_DetachFromFamily",
+        "consumes": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml",
+          "application/x-www-form-urlencoded"
+        ],
+        "produces": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "data",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/DetachMemberFromFamilyDto"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/GenericEnterpriseApiResponseOfMemberDetachFromFamilyResponseDto"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/member/changememberfamily": {
+      "put": {
+        "tags": [
+          "Member"
+        ],
+        "summary": "This service allows you to change family of a member, either to a new family, or remove it from the family",
+        "operationId": "Member_ChangeMemberFamily",
+        "consumes": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml",
+          "application/x-www-form-urlencoded"
+        ],
+        "produces": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "data",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/ChangeOrganizationMemberFamilyDto"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/GenericEnterpriseApiResponseOfString"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/member/getssolink": {
+      "get": {
+        "tags": [
+          "Member"
+        ],
+        "summary": "This service allows you to get the SSO link for a member",
+        "operationId": "Member_GetSsoLink",
+        "consumes": [],
+        "produces": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "orgMemberId",
+            "in": "query",
+            "description": "Id of the member for whom sso request is made",
+            "required": true,
+            "type": "integer",
+            "format": "int32"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/GenericEnterpriseApiResponseOfMemberSso"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/member/getssolinkbyExternalId": {
+      "get": {
+        "tags": [
+          "Member"
+        ],
+        "summary": "This service allows you to get the SSO link for a member using the external id of a member that was stored by courtreserve when synching member data",
+        "operationId": "Member_GetSsoLinkByExternalId",
+        "consumes": [],
+        "produces": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "externalId",
+            "in": "query",
+            "description": "External Id of the member for whom sso request is made",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/GenericEnterpriseApiResponseOfMemberSso"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/member/getssolinkbyfamilyidandmembershipnumber": {
+      "get": {
+        "tags": [
+          "Member"
+        ],
+        "summary": "",
+        "operationId": "Member_GetSsoLinkByFamilyIdAndMembershipNumber",
+        "consumes": [],
+        "produces": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "familyId",
+            "in": "query",
+            "description": "Id of the family where this member belngs to",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "membershipNumber",
+            "in": "query",
+            "description": "Member # of the member",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/GenericEnterpriseApiResponseOfMemberSso"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/member/geteventlistpublicapiurl": {
+      "get": {
+        "tags": [
+          "Member"
+        ],
+        "operationId": "Member_GetEventListPublicApiUrl",
+        "consumes": [],
+        "produces": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "orgMemberId",
+            "in": "query",
+            "required": true,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "startDate",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "name": "endDate",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "name": "categoryId",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/GenericEnterpriseApiResponseOfListOfApiDataUrl"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/member/reservations": {
+      "get": {
+        "tags": [
+          "Member"
+        ],
+        "operationId": "Member_Reservations",
+        "consumes": [],
+        "produces": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "organizationMemberId",
+            "in": "query",
+            "required": true,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "startDate",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "name": "endDate",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "format": "date-time"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/GenericEnterpriseApiResponseOfIListOfBookingInfoDto"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/familymembership/assign": {
+      "post": {
+        "tags": [
+          "Family Membership"
+        ],
+        "summary": "This service allows you to assign a new membership to a family",
+        "operationId": "FamilyMembership_Assign",
+        "consumes": [],
+        "produces": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "organizationMemberFamilyId",
+            "in": "query",
+            "description": "The organization member family Id that you are assigning new membership",
+            "required": true,
+            "type": "integer",
+            "format": "int64"
+          },
+          {
+            "name": "membershipTypeId",
+            "in": "query",
+            "description": "The membership type id that you are assigning to the family",
+            "required": true,
+            "type": "integer",
+            "format": "int64"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/GenericEnterpriseApiResponseOfString"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/familymembership/cancel": {
+      "delete": {
+        "tags": [
+          "Family Membership"
+        ],
+        "summary": "This service allows you to cancel membership of a family",
+        "operationId": "FamilyMembership_Cancel",
+        "consumes": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml",
+          "application/x-www-form-urlencoded"
+        ],
+        "produces": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "request",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/FamilyMembershipCancellationRequestDto"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/GenericEnterpriseApiResponseOfString"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/familymembership/update": {
+      "put": {
+        "tags": [
+          "Family Membership"
+        ],
+        "summary": "This service allows you to CHANGE membership of a family",
+        "operationId": "FamilyMembership_Update",
+        "consumes": [],
+        "produces": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "organizationMemberFamilyId",
+            "in": "query",
+            "description": "The organization member family Id that you are changing membership",
+            "required": true,
+            "type": "integer",
+            "format": "int64"
+          },
+          {
+            "name": "newMembershipTypeId",
+            "in": "query",
+            "description": "New membership type id that you are assigning to the family",
+            "required": true,
+            "type": "integer",
+            "format": "int64"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/GenericEnterpriseApiResponseOfString"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/familymembership/suspend": {
+      "put": {
+        "tags": [
+          "Family Membership"
+        ],
+        "summary": "This service allows you to suspend membership of a family",
+        "operationId": "FamilyMembership_Suspend",
+        "consumes": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml",
+          "application/x-www-form-urlencoded"
+        ],
+        "produces": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "request",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/FamilyMembershipSuspendRequestDto"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/GenericEnterpriseApiResponseOfString"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/familymembership/reactivate": {
+      "put": {
+        "tags": [
+          "Family Membership"
+        ],
+        "summary": "This service allows you to reactivate membership of a family",
+        "operationId": "FamilyMembership_Reactivate",
+        "consumes": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml",
+          "application/x-www-form-urlencoded"
+        ],
+        "produces": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "request",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/FamilyMembershipReactivateRequestDto"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/GenericEnterpriseApiResponseOfString"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/membermembership/assign": {
+      "post": {
+        "tags": [
+          "Member Membership"
+        ],
+        "summary": "This service allows you to assign a new membership to a member",
+        "operationId": "MemberMembership_Assign",
+        "consumes": [],
+        "produces": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "organizationMemberId",
+            "in": "query",
+            "description": "The organization member Id that you are assigning new membership",
+            "required": true,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "membershipTypeId",
+            "in": "query",
+            "description": "The membership type id that you are assigning to the member",
+            "required": true,
+            "type": "integer",
+            "format": "int64"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/GenericEnterpriseApiResponseOfString"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/membermembership/cancel": {
+      "delete": {
+        "tags": [
+          "Member Membership"
+        ],
+        "summary": "This service allows you to cancel membership of a member",
+        "operationId": "MemberMembership_Cancel",
+        "consumes": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml",
+          "application/x-www-form-urlencoded"
+        ],
+        "produces": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "request",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/MemberMembershipCancellationRequestDto"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/GenericEnterpriseApiResponseOfString"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/membermembership/update": {
+      "put": {
+        "tags": [
+          "Member Membership"
+        ],
+        "summary": "This service allows you to CHANGE membership of a member",
+        "operationId": "MemberMembership_Update",
+        "consumes": [],
+        "produces": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "organizationMemberId",
+            "in": "query",
+            "description": "The organization member Id that you are changing membership",
+            "required": true,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "newMembershipTypeId",
+            "in": "query",
+            "description": "New membership type id that you are assigning to the member",
+            "required": true,
+            "type": "integer",
+            "format": "int64"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/GenericEnterpriseApiResponseOfString"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/membermembership/suspend": {
+      "put": {
+        "tags": [
+          "Member Membership"
+        ],
+        "summary": "This service allows you to suspend membership of a member",
+        "operationId": "MemberMembership_Suspend",
+        "consumes": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml",
+          "application/x-www-form-urlencoded"
+        ],
+        "produces": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "request",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/MemberMembershipSuspendRequestDto"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/GenericEnterpriseApiResponseOfString"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/membermembership/reactivate": {
+      "put": {
+        "tags": [
+          "Member Membership"
+        ],
+        "summary": "This service allows you to reactivate membership of a member",
+        "operationId": "MemberMembership_Reactivate",
+        "consumes": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml",
+          "application/x-www-form-urlencoded"
+        ],
+        "produces": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "request",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/MemberMembershipReactivateRequestDto"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/GenericEnterpriseApiResponseOfString"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/membercustomfield/get": {
+      "get": {
+        "tags": [
+          "Member Custom Field"
+        ],
+        "summary": "This service returns a list of custom fields",
+        "operationId": "MemberCustomField_Get",
+        "consumes": [],
+        "produces": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "customFieldId",
+            "in": "query",
+            "description": "Retrieve custom fields by custom field Id",
+            "required": false,
+            "type": "integer",
+            "format": "int64"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/GenericEnterpriseApiResponseOfListOfMemberCustomFieldInfoDto"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/membercustomfield/create": {
+      "post": {
+        "tags": [
+          "Member Custom Field"
+        ],
+        "summary": "This service allows you to create a new member custom field",
+        "operationId": "MemberCustomField_Create",
+        "consumes": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml",
+          "application/x-www-form-urlencoded"
+        ],
+        "produces": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "data",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/MemberCustomFieldCreateDto"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/GenericEnterpriseApiResponseOfMemberCustomFieldCreateResponse"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/membercustomfield/update": {
+      "put": {
+        "tags": [
+          "Member Custom Field"
+        ],
+        "summary": "This service allows you to make changes to a member custom field",
+        "operationId": "MemberCustomField_Update",
+        "consumes": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml",
+          "application/x-www-form-urlencoded"
+        ],
+        "produces": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "data",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/MemberCustomFieldUpdateDto"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/GenericEnterpriseApiResponseOfString"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/membercustomfield/delete": {
+      "delete": {
+        "tags": [
+          "Member Custom Field"
+        ],
+        "summary": "This service allows you to delete a member custom field",
+        "operationId": "MemberCustomField_Delete",
+        "consumes": [],
+        "produces": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "customFieldId",
+            "in": "query",
+            "description": "The custom field Id that you are deleting",
+            "required": true,
+            "type": "integer",
+            "format": "int64"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/GenericEnterpriseApiResponseOfString"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/eventcalendar/categories": {
+      "get": {
+        "tags": [
+          "Event Calendar"
+        ],
+        "summary": "This service returns a list of event categories types",
+        "operationId": "EventCalendar_GetCategories",
+        "consumes": [],
+        "produces": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "categoryId",
+            "in": "query",
+            "description": "Retrieve event categories by ID",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "isPublic",
+            "in": "query",
+            "description": "Leave NULL to retrieve all, otherwise set accordingly",
+            "required": false,
+            "type": "boolean"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/GenericEnterpriseApiResponseOfListOfEventCategoryApiInfoDto"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/eventcalendar/geteventcategoriespublicapiurl": {
+      "get": {
+        "tags": [
+          "Event Calendar"
+        ],
+        "operationId": "EventCalendar_GetEventCategoriesPublicApiUrl",
+        "consumes": [],
+        "produces": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "categoryId",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "isPublic",
+            "in": "query",
+            "required": false,
+            "type": "boolean"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/GenericEnterpriseApiResponseOfListOfApiDataUrl"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/eventcalendar/eventlist": {
+      "get": {
+        "tags": [
+          "Event Calendar"
+        ],
+        "operationId": "EventCalendar_EventList",
+        "consumes": [],
+        "produces": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "orgMemberId",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "startDate",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "name": "endDate",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "name": "categoryId",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "includeRegisteredPlayersCount",
+            "in": "query",
+            "required": false,
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "name": "includePriceInfo",
+            "in": "query",
+            "required": false,
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "name": "includeRatingRestrictions",
+            "in": "query",
+            "required": false,
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "name": "includeTags",
+            "in": "query",
+            "required": false,
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "name": "eventFilterName",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "eventFilterId",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int64"
+          },
+          {
+            "name": "tagNames",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "tagIds",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "categoryIds",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/GenericEnterpriseApiResponseOfListOfEventApiInfoDto"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/publicevent/Categories": {
+      "get": {
+        "tags": [
+          "Public Event"
+        ],
+        "operationId": "PublicEvent_Categories",
+        "consumes": [],
+        "produces": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "orgId",
+            "in": "query",
+            "required": true,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "apiKey",
+            "in": "query",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "categoryId",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "isPublic",
+            "in": "query",
+            "required": false,
+            "type": "boolean"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/GenericEnterpriseApiResponseOfListOfEventCategoryApiInfoDto"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/publicevent/eventlist": {
+      "get": {
+        "tags": [
+          "Public Event"
+        ],
+        "operationId": "PublicEvent_EventList",
+        "consumes": [],
+        "produces": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "orgId",
+            "in": "query",
+            "required": true,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "apiKey",
+            "in": "query",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "orgMemberId",
+            "in": "query",
+            "required": true,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "startDate",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "name": "endDate",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "name": "categoryId",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/GenericEnterpriseApiResponseOfListOfEventCategoryApiInfoDto"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/reservationreport/listactive": {
+      "get": {
+        "tags": [
+          "Reservation Report"
+        ],
+        "summary": "Retrieves the reservation data for active reservations by reservation periods or creation/update period.",
+        "operationId": "ReservationReport_ListActive",
+        "consumes": [],
+        "produces": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "createdOrUpdatedOnFrom",
+            "in": "query",
+            "description": "The date range between the start and end date cannot exceed 31 days.",
+            "required": false,
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "name": "createdOrUpdatedOnTo",
+            "in": "query",
+            "description": "The date range between the start and end date cannot exceed 31 days.",
+            "required": false,
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "name": "reservationsFromDate",
+            "in": "query",
+            "description": "The date range between the start and end date cannot exceed 31 days.",
+            "required": false,
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "name": "reservationsToDate",
+            "in": "query",
+            "description": "The date range between the start and end date cannot exceed 31 days.",
+            "required": false,
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "name": "includeUserDefinedFields",
+            "in": "query",
+            "required": false,
+            "type": "boolean",
+            "default": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returns the sales summary report successfully.",
+            "schema": {
+              "$ref": "#/definitions/GenericEnterpriseApiResponseOfIListOfReservationReportDataRowDto"
+            }
+          },
+          "400": {
+            "description": "Bad request, check the input parameters."
+          },
+          "401": {
+            "description": "Unauthorized, check your authentication credentials."
+          },
+          "500": {
+            "description": "Internal server error."
+          }
+        }
+      }
+    },
+    "/api/v1/reservationreport/listcancelled": {
+      "get": {
+        "tags": [
+          "Reservation Report"
+        ],
+        "summary": "Retrieves the reservation data for cancelled reservations by reservation periods or creation/update period.",
+        "operationId": "ReservationReport_ListCancelled",
+        "consumes": [],
+        "produces": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "cancelledOnFrom",
+            "in": "query",
+            "description": "The date range between the start and end date cannot exceed 31 days.",
+            "required": false,
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "name": "cancelledOnTo",
+            "in": "query",
+            "description": "The date range between the start and end date cannot exceed 31 days.",
+            "required": false,
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "name": "reservationsFromDate",
+            "in": "query",
+            "description": "The date range between the start and end date cannot exceed 31 days.",
+            "required": false,
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "name": "reservationsToDate",
+            "in": "query",
+            "description": "The date range between the start and end date cannot exceed 31 days.",
+            "required": false,
+            "type": "string",
+            "format": "date-time"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returns the sales summary report successfully.",
+            "schema": {
+              "$ref": "#/definitions/GenericEnterpriseApiResponseOfIListOfReservationReportDataRowDto"
+            }
+          },
+          "400": {
+            "description": "Bad request, check the input parameters."
+          },
+          "401": {
+            "description": "Unauthorized, check your authentication credentials."
+          },
+          "500": {
+            "description": "Internal server error."
+          }
+        }
+      }
+    },
+    "/api/v1/reservationreport/whoisheretoday": {
+      "get": {
+        "tags": [
+          "Reservation Report"
+        ],
+        "summary": "Gets a list of member reservations and event registrations, filtered by date range and cancellation status.",
+        "operationId": "ReservationReport_WhoIsHereToday",
+        "consumes": [],
+        "produces": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "startDateTime",
+            "in": "query",
+            "description": "The inclusive start of the reservation window.  \r\nMust be specified when using a date range filter.  \r\nThe interval between {startDateTime} and {endDateTime} \r\ncannot exceed 31 days.",
+            "required": true,
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "name": "endDateTime",
+            "in": "query",
+            "description": "The inclusive end of the reservation window.  \r\nMust be specified when using a date range filter.  \r\nThe interval between {startDateTime} and {endDateTime} \r\ncannot exceed 31 days.",
+            "required": true,
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "name": "includeCancelled",
+            "in": "query",
+            "description": "When set to true, returns both active and cancelled reservations.  \r\nIgnored if {cancelledOnly} is true.",
+            "required": false,
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "name": "cancelledOnly",
+            "in": "query",
+            "description": "When set to true, returns only cancelled reservations.  \r\nTakes precedence over {includeCancelled}.",
+            "required": false,
+            "type": "boolean",
+            "default": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved reservation data.",
+            "schema": {
+              "$ref": "#/definitions/GenericEnterpriseApiResponseOfIListOfRegistrationMembersWhoIsHereTodayDto"
+            }
+          },
+          "400": {
+            "description": "Invalid request (e.g., missing parameters or date range &gt; 31 days)."
+          },
+          "401": {
+            "description": "Authentication required or invalid credentials."
+          },
+          "500": {
+            "description": "Unexpected server error."
+          }
+        }
+      }
+    },
+    "/api/v1/revenuerecognition/list": {
+      "get": {
+        "tags": [
+          "Revenue Recognition"
+        ],
+        "summary": "Retrieves a list of transactions to help reconcile your revenue for the day.",
+        "operationId": "RevenueRecognition_List",
+        "consumes": [],
+        "produces": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "start",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "name": "end",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "format": "date-time"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/GenericEnterpriseApiResponseOfListOfRevenueRecognitionItemDto"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/transactions/list": {
+      "get": {
+        "tags": [
+          "Transactions"
+        ],
+        "summary": "Retrieves a list of transactions based on the provided filters.",
+        "operationId": "Transactions_List",
+        "consumes": [],
+        "produces": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "transactionStartDate",
+            "in": "query",
+            "description": "The start date of the transaction.",
+            "required": false,
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "name": "transactionEndDate",
+            "in": "query",
+            "description": "The end date of the transaction.",
+            "required": false,
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "name": "reservationStartDate",
+            "in": "query",
+            "description": "The start date of the reservation.",
+            "required": false,
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "name": "reservationEndDate",
+            "in": "query",
+            "description": "The end date of the reservation.",
+            "required": false,
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "name": "transactionTypes",
+            "in": "query",
+            "description": "A comma-separated list of transaction types. Possible values are:\r\n- Fee\r\n- Membership Fee\r\n- Misc. Fee\r\n- Payment\r\n- Preauthorization\r\n- Refund to Balance\r\n- Refund to Credit Card\r\n- Refund to eCheck\r\n- Balance Credit\r\n- Preauthorization Cancellation\r\n- Cash Refund\r\n- Payment - Punch\r\n- Refund - Punch",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "showOnlyPaidTransactions",
+            "in": "query",
+            "description": "If true, only paid transactions will be shown.",
+            "required": false,
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "name": "showOnlyUnpaidTransactions",
+            "in": "query",
+            "description": "If true, only unpaid transactions will be shown.",
+            "required": false,
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "name": "reservationTypesIds",
+            "in": "query",
+            "description": "A comma-separated list of reservation type Ids.",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "eventCategoryIds",
+            "in": "query",
+            "description": "A comma-separated list of event category Ids.",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "paymentTypes",
+            "in": "query",
+            "description": "A comma-separated list of payment types. Possible values are:\r\n- Cash\r\n- Credit Card\r\n- Balance\r\n- eCheck\r\n- Manual CC\r\n- Check\r\n- Gift Card\r\n- Manual Adjustment\r\n- Other\r\n- Punch",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "showPartialPaidFeesOnly",
+            "in": "query",
+            "description": "If true, only partially paid fees will be shown.",
+            "required": false,
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "name": "instructorIds",
+            "in": "query",
+            "description": "A comma-separated list of instructor IDs.",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "revenueCategoryIds",
+            "in": "query",
+            "description": "A comma-separated list of revenue category IDs.",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "eventSessionIds",
+            "in": "query",
+            "description": "A comma-separated list of event session IDs.",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "recurringFeeIds",
+            "in": "query",
+            "description": "A comma-separated list of recurring fee IDs.",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "eventTagIds",
+            "in": "query",
+            "description": "A comma-separated list of event tag IDs.",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/GenericEnterpriseApiResponseOfListOfTransactionApiInfoDto"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/transactions/salessummarydetailed": {
+      "get": {
+        "tags": [
+          "Transactions"
+        ],
+        "summary": "Retrieves the sales summary report for a specified organization within a given date range. This report will include the paid fees + refunds based on the dates specified.",
+        "operationId": "Transactions_SalesSummaryDetailed",
+        "consumes": [],
+        "produces": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "paymentStartDate",
+            "in": "query",
+            "description": "The start date of the reporting period. The date range between the start and end date cannot exceed 31 days.",
+            "required": true,
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "name": "paymentEndDate",
+            "in": "query",
+            "description": "The end date of the reporting period. The date range between the start and end date cannot exceed 31 days.",
+            "required": true,
+            "type": "string",
+            "format": "date-time"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returns the sales summary report successfully.",
+            "schema": {
+              "$ref": "#/definitions/GenericEnterpriseApiResponseOfEnterpriseSalesSummaryReportDetailed"
+            }
+          },
+          "400": {
+            "description": "Bad request, check the input parameters."
+          },
+          "401": {
+            "description": "Unauthorized, check your authentication credentials."
+          },
+          "500": {
+            "description": "Internal server error."
+          }
+        }
+      }
+    },
+    "/api/v1/eventregistrationreport/listactive": {
+      "get": {
+        "tags": [
+          "Event Registration Report"
+        ],
+        "summary": "Retrieves the reservation data for active event registrations.",
+        "operationId": "EventRegistrationReport_ListActive",
+        "consumes": [],
+        "produces": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "registeredOnFrom",
+            "in": "query",
+            "description": "The date range between the start and end date cannot exceed 31 days.",
+            "required": false,
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "name": "registeredOnTo",
+            "in": "query",
+            "description": "The date range between the start and end date cannot exceed 31 days.",
+            "required": false,
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "name": "eventDateFrom",
+            "in": "query",
+            "description": "The date range between the start and end date cannot exceed 31 days.",
+            "required": false,
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "name": "eventDateTo",
+            "in": "query",
+            "description": "The date range between the start and end date cannot exceed 31 days.",
+            "required": false,
+            "type": "string",
+            "format": "date-time"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returns the sales summary report successfully.",
+            "schema": {
+              "$ref": "#/definitions/GenericEnterpriseApiResponseOfIListOfEventRegistrationApiDataRowDto"
+            }
+          },
+          "400": {
+            "description": "Bad request, check the input parameters."
+          },
+          "401": {
+            "description": "Unauthorized, check your authentication credentials."
+          },
+          "500": {
+            "description": "Internal server error."
+          }
+        }
+      }
+    },
+    "/api/v1/eventregistrationreport/listcancelled": {
+      "get": {
+        "tags": [
+          "Event Registration Report"
+        ],
+        "summary": "Retrieves the reservation data for cancelled event registrations.",
+        "operationId": "EventRegistrationReport_ListCancelled",
+        "consumes": [],
+        "produces": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "cancelledOnFrom",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "name": "cancelledOnTo",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "name": "eventDateFrom",
+            "in": "query",
+            "description": "The date range between the start and end date cannot exceed 31 days.",
+            "required": false,
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "name": "eventDateTo",
+            "in": "query",
+            "description": "The date range between the start and end date cannot exceed 31 days.",
+            "required": false,
+            "type": "string",
+            "format": "date-time"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returns the sales summary report successfully.",
+            "schema": {
+              "$ref": "#/definitions/GenericEnterpriseApiResponseOfIListOfEventRegistrationApiDataRowDto"
+            }
+          },
+          "400": {
+            "description": "Bad request, check the input parameters."
+          },
+          "401": {
+            "description": "Unauthorized, check your authentication credentials."
+          },
+          "500": {
+            "description": "Internal server error."
+          }
+        }
+      }
+    },
+    "/api/v1/attendancereport/detailed": {
+      "get": {
+        "tags": [
+          "Attendance Report"
+        ],
+        "summary": "Retrieves the attendance data by attendance period.",
+        "operationId": "AttendanceReport_Detailed",
+        "consumes": [],
+        "produces": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "attendedFrom",
+            "in": "query",
+            "description": "The date range between the start and end date cannot exceed 31 days.",
+            "required": false,
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "name": "attendedTo",
+            "in": "query",
+            "description": "The date range between the start and end date cannot exceed 31 days.",
+            "required": false,
+            "type": "string",
+            "format": "date-time"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The detailed attendance report was retrieved successfully.",
+            "schema": {
+              "$ref": "#/definitions/GenericEnterpriseApiResponseOfIListOfAttendanceApiDto"
+            }
+          },
+          "400": {
+            "description": "Bad request, check the input parameters."
+          },
+          "401": {
+            "description": "Unauthorized, check your authentication credentials."
+          },
+          "500": {
+            "description": "Internal server error."
+          }
+        }
+      }
+    },
+    "/api/v1/attendancereport/checkin": {
+      "get": {
+        "tags": [
+          "Attendance Report"
+        ],
+        "summary": "Retrieves check-in data by attendance period or reservation period.",
+        "operationId": "AttendanceReport_CheckIn",
+        "consumes": [],
+        "produces": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "checkInStartDate",
+            "in": "query",
+            "description": "The date range between the start and end date cannot exceed 31 days.",
+            "required": false,
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "name": "checkInEndDate",
+            "in": "query",
+            "description": "The date range between the start and end date cannot exceed 31 days.",
+            "required": false,
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "name": "reservationStartDate",
+            "in": "query",
+            "description": "The date range between the start and end date cannot exceed 31 days.",
+            "required": false,
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "name": "reservationEndDate",
+            "in": "query",
+            "description": "The date range between the start and end date cannot exceed 31 days.",
+            "required": false,
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "name": "includeCourtBooking",
+            "in": "query",
+            "description": "Default Value : true",
+            "required": false,
+            "type": "boolean",
+            "default": true
+          },
+          {
+            "name": "includeEvents",
+            "in": "query",
+            "description": "Default Value : true",
+            "required": false,
+            "type": "boolean",
+            "default": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The attendance period or reservation period report was retrieved successfully.",
+            "schema": {
+              "$ref": "#/definitions/GenericEnterpriseApiResponseOfIListOfCheckinReportRowDto"
+            }
+          },
+          "400": {
+            "description": "Bad request, check the input parameters."
+          },
+          "401": {
+            "description": "Unauthorized, check your authentication credentials."
+          },
+          "500": {
+            "description": "Internal server error."
+          }
+        }
+      }
+    },
+    "/api/v1/websitesettings/general": {
+      "get": {
+        "tags": [
+          "WebSite Settings"
+        ],
+        "summary": "This service returns general settings for the website\"",
+        "operationId": "WebSiteSettings_GetGeneral",
+        "consumes": [],
+        "produces": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/GenericEnterpriseApiResponseOfWebSiteGeneralSettingsApiInfoDto"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/websitesettings/announcements": {
+      "get": {
+        "tags": [
+          "WebSite Settings"
+        ],
+        "summary": "This service returns announcements for the website",
+        "operationId": "WebSiteSettings_GetAnnouncements",
+        "consumes": [],
+        "produces": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/GenericEnterpriseApiResponseOfIListOfGlobalAnnouncementApiDto"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/websitesettings/news": {
+      "get": {
+        "tags": [
+          "WebSite Settings"
+        ],
+        "summary": "This service returns active news",
+        "operationId": "WebSiteSettings_News",
+        "consumes": [],
+        "produces": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "categoryId",
+            "in": "query",
+            "description": "Use this parameter to filter news by a specific category.",
+            "required": false,
+            "type": "integer",
+            "format": "int64"
+          },
+          {
+            "name": "newsId",
+            "in": "query",
+            "description": "Use this parameter to get a specific item by id",
+            "required": false,
+            "type": "integer",
+            "format": "int64"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/GenericEnterpriseApiResponseOfIListOfOrganizationNewsApiDto"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/websitesettings/locations": {
+      "get": {
+        "tags": [
+          "WebSite Settings"
+        ],
+        "summary": "This service return general settings for the website",
+        "operationId": "WebSiteSettings_GetLocations",
+        "consumes": [],
+        "produces": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/GenericEnterpriseApiResponseOfIListOfOrganizationNewsApiDto"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/reservation/reservationtypes": {
+      "get": {
+        "tags": [
+          "Reservation"
+        ],
+        "summary": "This service returns a list of reservation types",
+        "operationId": "Reservation_ReservationTypes",
+        "consumes": [],
+        "produces": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/GenericEnterpriseApiResponseOfListOfReservationTypeInfoDto"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/reservation/courts": {
+      "get": {
+        "tags": [
+          "Reservation"
+        ],
+        "summary": "This service returns a list of courts",
+        "operationId": "Reservation_Courts",
+        "consumes": [],
+        "produces": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/GenericEnterpriseApiResponseOfListOfCourtApiInfoDto"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/reservation/createcourtblock": {
+      "post": {
+        "tags": [
+          "Reservation"
+        ],
+        "summary": "This service allows you to create a court block",
+        "operationId": "Reservation_CreateCourtBlock",
+        "consumes": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml",
+          "application/x-www-form-urlencoded"
+        ],
+        "produces": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "data",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/CourtBlockCreateDto"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/GenericEnterpriseApiResponseOfCourtBlockCreateResponse"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/reservation/updatecourtblock": {
+      "put": {
+        "tags": [
+          "Reservation"
+        ],
+        "summary": "This service allows you to update a court block",
+        "operationId": "Reservation_PutApiV1ReservationUpdatecourtblock",
+        "consumes": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml",
+          "application/x-www-form-urlencoded"
+        ],
+        "produces": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "data",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/CourtBlockEditDto"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/GenericEnterpriseApiResponseOfCourtBlockCreateResponse"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/reservation/deletecourtblock": {
+      "delete": {
+        "tags": [
+          "Reservation"
+        ],
+        "summary": "This service allows you to delete a court block",
+        "operationId": "Reservation_DeleteCourtBlock",
+        "consumes": [],
+        "produces": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "reservationId",
+            "in": "query",
+            "required": true,
+            "type": "integer",
+            "format": "int32"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/GenericEnterpriseApiResponseOfCourtBlockCreateResponse"
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "GenericEnterpriseApiResponseOfListOfMembershipTypeInfoDto": {
+      "properties": {
+        "ErrorMessage": {
+          "type": "string"
+        },
+        "Data": {
+          "items": {
+            "$ref": "#/definitions/MembershipTypeInfoDto"
+          },
+          "xml": {
+            "name": "MembershipTypeInfoDto",
+            "wrapped": true
+          },
+          "type": "array"
+        },
+        "IsSuccessStatusCode": {
+          "type": "boolean"
+        }
+      },
+      "xml": {
+        "name": "GenericEnterpriseApiResponse`1"
+      },
+      "type": "object"
+    },
+    "MembershipTypeInfoDto": {
+      "required": [
+        "Name"
+      ],
+      "properties": {
+        "Id": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "Name": {
+          "type": "string",
+          "maxLength": 250
+        },
+        "Description": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "ShortCode": {
+          "type": "string",
+          "maxLength": 4
+        },
+        "IsActive": {
+          "type": "boolean"
+        },
+        "OrderIndex": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "IsPaymentRequired": {
+          "type": "boolean"
+        },
+        "MembershipPurchaseStartDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "MembershipPurchaseEndDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "IsRestrictByAge": {
+          "type": "boolean"
+        },
+        "AllowMinAge": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "AllowMaxAge": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "XDaysPastDueToSuspendAccount": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "XDaysPastDueToAutoCancelMembership": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "InitiationPrice": {
+          "type": "number",
+          "format": "double"
+        },
+        "QuarterMembershipPrice": {
+          "type": "number",
+          "format": "double"
+        },
+        "AnnualMembershipPrice": {
+          "type": "number",
+          "format": "double"
+        },
+        "CustomMembershipPrice": {
+          "type": "number",
+          "format": "double"
+        },
+        "MonthlyMembershipPrice": {
+          "type": "number",
+          "format": "double"
+        },
+        "CustomFrequencyUnitValue": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "LifetimeMembershipPrice": {
+          "type": "number",
+          "format": "double"
+        },
+        "CostTypeAdditionalFeatureJson": {
+          "type": "string"
+        },
+        "CostTypeAdditionalFeatureList": {
+          "items": {
+            "$ref": "#/definitions/CostTypeAdditionalFeatureInfoDto"
+          },
+          "readOnly": true,
+          "xml": {
+            "name": "CostTypeAdditionalFeatureInfoDto",
+            "wrapped": true
+          },
+          "type": "array"
+        }
+      },
+      "xml": {
+        "name": "MembershipTypeInfoDto"
+      },
+      "type": "object"
+    },
+    "CostTypeAdditionalFeatureInfoDto": {
+      "properties": {
+        "Id": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "CostTypeId": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "OrderIndex": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "Name": {
+          "type": "string"
+        },
+        "CreatedOn": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "UpdatedOn": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "IsDeleted": {
+          "type": "boolean"
+        }
+      },
+      "xml": {
+        "name": "CostTypeAdditionalFeatureInfoDto"
+      },
+      "type": "object"
+    },
+    "MembershipTypeCreateDto": {
+      "required": [
+        "Name"
+      ],
+      "properties": {
+        "Name": {
+          "type": "string",
+          "maxLength": 250
+        },
+        "Description": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "ShortCode": {
+          "type": "string",
+          "maxLength": 4
+        },
+        "IsActive": {
+          "type": "boolean"
+        },
+        "OrderIndex": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "IsPaymentRequired": {
+          "type": "boolean"
+        },
+        "MembershipPurchaseStartDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "MembershipPurchaseEndDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "IsRestrictByAge": {
+          "type": "boolean"
+        },
+        "AllowMinAge": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "AllowMaxAge": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "XDaysPastDueToSuspendAccount": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "XDaysPastDueToAutoCancelMembership": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "InitiationPrice": {
+          "type": "number",
+          "format": "double"
+        },
+        "QuarterMembershipPrice": {
+          "type": "number",
+          "format": "double"
+        },
+        "AnnualMembershipPrice": {
+          "type": "number",
+          "format": "double"
+        },
+        "CustomMembershipPrice": {
+          "type": "number",
+          "format": "double"
+        },
+        "MonthlyMembershipPrice": {
+          "type": "number",
+          "format": "double"
+        },
+        "CustomFrequencyUnitValue": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "LifetimeMembershipPrice": {
+          "type": "number",
+          "format": "double"
+        },
+        "CostTypeAdditionalFeatureJson": {
+          "type": "string"
+        },
+        "CostTypeAdditionalFeatureList": {
+          "items": {
+            "$ref": "#/definitions/CostTypeAdditionalFeatureInfoDto"
+          },
+          "readOnly": true,
+          "xml": {
+            "name": "CostTypeAdditionalFeatureInfoDto",
+            "wrapped": true
+          },
+          "type": "array"
+        }
+      },
+      "xml": {
+        "name": "MembershipTypeCreateDto"
+      },
+      "type": "object"
+    },
+    "GenericEnterpriseApiResponseOfMembershipTypeInfoDto": {
+      "properties": {
+        "ErrorMessage": {
+          "type": "string"
+        },
+        "Data": {
+          "$ref": "#/definitions/MembershipTypeInfoDto"
+        },
+        "IsSuccessStatusCode": {
+          "type": "boolean"
+        }
+      },
+      "xml": {
+        "name": "GenericEnterpriseApiResponse`1"
+      },
+      "type": "object"
+    },
+    "MembershipTypeEditDto": {
+      "required": [
+        "Name"
+      ],
+      "properties": {
+        "Id": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "Name": {
+          "type": "string",
+          "maxLength": 250
+        },
+        "Description": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "ShortCode": {
+          "type": "string",
+          "maxLength": 4
+        },
+        "IsActive": {
+          "type": "boolean"
+        },
+        "OrderIndex": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "IsPaymentRequired": {
+          "type": "boolean"
+        },
+        "MembershipPurchaseStartDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "MembershipPurchaseEndDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "IsRestrictByAge": {
+          "type": "boolean"
+        },
+        "AllowMinAge": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "AllowMaxAge": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "XDaysPastDueToSuspendAccount": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "XDaysPastDueToAutoCancelMembership": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "InitiationPrice": {
+          "type": "number",
+          "format": "double"
+        },
+        "QuarterMembershipPrice": {
+          "type": "number",
+          "format": "double"
+        },
+        "AnnualMembershipPrice": {
+          "type": "number",
+          "format": "double"
+        },
+        "CustomMembershipPrice": {
+          "type": "number",
+          "format": "double"
+        },
+        "MonthlyMembershipPrice": {
+          "type": "number",
+          "format": "double"
+        },
+        "CustomFrequencyUnitValue": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "LifetimeMembershipPrice": {
+          "type": "number",
+          "format": "double"
+        },
+        "CostTypeAdditionalFeatureJson": {
+          "type": "string"
+        },
+        "CostTypeAdditionalFeatureList": {
+          "items": {
+            "$ref": "#/definitions/CostTypeAdditionalFeatureInfoDto"
+          },
+          "readOnly": true,
+          "xml": {
+            "name": "CostTypeAdditionalFeatureInfoDto",
+            "wrapped": true
+          },
+          "type": "array"
+        }
+      },
+      "xml": {
+        "name": "MembershipTypeEditDto"
+      },
+      "type": "object"
+    },
+    "GenericEnterpriseApiResponseOfString": {
+      "properties": {
+        "ErrorMessage": {
+          "type": "string"
+        },
+        "Data": {
+          "type": "string"
+        },
+        "IsSuccessStatusCode": {
+          "type": "boolean"
+        }
+      },
+      "xml": {
+        "name": "GenericEnterpriseApiResponse`1"
+      },
+      "type": "object"
+    },
+    "GenericEnterpriseApiResponseOfListOfFamilyInfoApiDto": {
+      "properties": {
+        "ErrorMessage": {
+          "type": "string"
+        },
+        "Data": {
+          "items": {
+            "$ref": "#/definitions/FamilyInfoApiDto"
+          },
+          "xml": {
+            "name": "FamilyInfoApiDto",
+            "wrapped": true
+          },
+          "type": "array"
+        },
+        "IsSuccessStatusCode": {
+          "type": "boolean"
+        }
+      },
+      "xml": {
+        "name": "GenericEnterpriseApiResponse`1"
+      },
+      "type": "object"
+    },
+    "FamilyInfoApiDto": {
+      "properties": {
+        "FamilyName": {
+          "type": "string"
+        },
+        "OrganizationMemberFamilyId": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "FamilyNumber": {
+          "type": "string"
+        }
+      },
+      "xml": {
+        "name": "FamilyInfoApiDto"
+      },
+      "type": "object"
+    },
+    "FamilyCreateDto": {
+      "required": [
+        "FamilyName"
+      ],
+      "properties": {
+        "FamilyName": {
+          "type": "string"
+        },
+        "FamilyNumber": {
+          "type": "string"
+        },
+        "FamilyMembershipTypeId": {
+          "type": "integer",
+          "format": "int64"
+        }
+      },
+      "xml": {
+        "name": "FamilyCreateDto"
+      },
+      "type": "object"
+    },
+    "GenericEnterpriseApiResponseOfFamilyCreateResponseDto": {
+      "properties": {
+        "ErrorMessage": {
+          "type": "string"
+        },
+        "Data": {
+          "$ref": "#/definitions/FamilyCreateResponseDto"
+        },
+        "IsSuccessStatusCode": {
+          "type": "boolean"
+        }
+      },
+      "xml": {
+        "name": "GenericEnterpriseApiResponse`1"
+      },
+      "type": "object"
+    },
+    "FamilyCreateResponseDto": {
+      "properties": {
+        "OrganizationMemberFamilyId": {
+          "type": "integer",
+          "format": "int64"
+        }
+      },
+      "xml": {
+        "name": "FamilyCreateResponseDto"
+      },
+      "type": "object"
+    },
+    "FamilyUpdateDto": {
+      "required": [
+        "FamilyName"
+      ],
+      "properties": {
+        "FamilyName": {
+          "type": "string"
+        },
+        "OrganizationMemberFamilyId": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "FamilyNumber": {
+          "type": "string"
+        }
+      },
+      "xml": {
+        "name": "FamilyUpdateDto"
+      },
+      "type": "object"
+    },
+    "GenericEnterpriseApiResponseOfMemberGetResponse": {
+      "properties": {
+        "ErrorMessage": {
+          "type": "string"
+        },
+        "Data": {
+          "$ref": "#/definitions/MemberGetResponse"
+        },
+        "IsSuccessStatusCode": {
+          "type": "boolean"
+        }
+      },
+      "xml": {
+        "name": "GenericEnterpriseApiResponse`1"
+      },
+      "type": "object"
+    },
+    "MemberGetResponse": {
+      "properties": {
+        "TotalPages": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "PageSize": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "Members": {
+          "items": {
+            "$ref": "#/definitions/MemberApiInfoDto"
+          },
+          "xml": {
+            "name": "MemberApiInfoDto",
+            "wrapped": true
+          },
+          "type": "array"
+        },
+        "PageNumber": {
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      "xml": {
+        "name": "MemberGetResponse"
+      },
+      "type": "object"
+    },
+    "MemberApiInfoDto": {
+      "properties": {
+        "OrganizationMemberId": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "MembershipNumber": {
+          "type": "string"
+        },
+        "OrganizationMemberFamilyId": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "FirstName": {
+          "type": "string"
+        },
+        "LastName": {
+          "type": "string"
+        },
+        "Gender": {
+          "type": "string"
+        },
+        "PhoneNumber": {
+          "type": "string"
+        },
+        "DateOfBirth": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "Address": {
+          "type": "string"
+        },
+        "City": {
+          "type": "string"
+        },
+        "State": {
+          "type": "string"
+        },
+        "ZipCode": {
+          "type": "string"
+        },
+        "MembershipTypeName": {
+          "type": "string"
+        },
+        "MembershipTypeId": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "MembershipAssignmentType": {
+          "type": "string"
+        },
+        "MembershipStatus": {
+          "type": "string"
+        },
+        "Email": {
+          "type": "string"
+        },
+        "FamilyRole": {
+          "type": "string"
+        },
+        "UserDefinedFields": {
+          "items": {
+            "$ref": "#/definitions/MemberApiInfoUserDefinedFieldDto"
+          },
+          "xml": {
+            "name": "MemberApiInfoUserDefinedFieldDto",
+            "wrapped": true
+          },
+          "type": "array"
+        },
+        "Ratings": {
+          "items": {
+            "$ref": "#/definitions/MemberRatingApiInfo"
+          },
+          "xml": {
+            "name": "MemberRatingApiInfo",
+            "wrapped": true
+          },
+          "type": "array"
+        },
+        "AllowChildToLoginAndUseBookingPrivileges": {
+          "type": "boolean"
+        },
+        "MembershipStartDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "MembershipEndDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "ExternalId": {
+          "type": "string"
+        },
+        "ProfileImageUrl": {
+          "type": "string"
+        }
+      },
+      "xml": {
+        "name": "MemberApiInfoDto"
+      },
+      "type": "object"
+    },
+    "MemberApiInfoUserDefinedFieldDto": {
+      "properties": {
+        "Value": {
+          "type": "string"
+        },
+        "UdfId": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "OrderIndex": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "Label": {
+          "type": "string"
+        }
+      },
+      "xml": {
+        "name": "MemberApiInfoUserDefinedFieldDto"
+      },
+      "type": "object"
+    },
+    "MemberRatingApiInfo": {
+      "properties": {
+        "CategoryName": {
+          "type": "string"
+        },
+        "ValueRatingName": {
+          "type": "string"
+        }
+      },
+      "xml": {
+        "name": "MemberRatingApiInfo"
+      },
+      "type": "object"
+    },
+    "MemberCreateDto": {
+      "required": [
+        "FirstName",
+        "LastName"
+      ],
+      "properties": {
+        "OrganizationMemberFamilyId": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "CreateNewFamily": {
+          "type": "boolean"
+        },
+        "FamilyName": {
+          "type": "string"
+        },
+        "FamilyNumber": {
+          "type": "string"
+        },
+        "FamilyRole": {
+          "type": "string",
+          "enum": [
+            "Primary",
+            "Spouse",
+            "OtherAdult",
+            "Child"
+          ]
+        },
+        "AllowChildToLoginAndUseBookingPrivileges": {
+          "type": "boolean"
+        },
+        "MemberMembershipTypeId": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "FamilyMembershipTypeId": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "SendWelcomeEmail": {
+          "type": "boolean"
+        },
+        "CustomFields": {
+          "items": {
+            "$ref": "#/definitions/MemberUserDefinedDto"
+          },
+          "xml": {
+            "name": "MemberUserDefinedDto",
+            "wrapped": true
+          },
+          "type": "array"
+        },
+        "FirstName": {
+          "type": "string"
+        },
+        "LastName": {
+          "type": "string"
+        },
+        "Email": {
+          "type": "string"
+        },
+        "Username": {
+          "type": "string"
+        },
+        "MemberNumber": {
+          "type": "string"
+        },
+        "PhoneNumber": {
+          "type": "string"
+        },
+        "Gender": {
+          "type": "string"
+        },
+        "DateOfBirth": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "Note": {
+          "type": "string"
+        },
+        "Address": {
+          "type": "string"
+        },
+        "City": {
+          "type": "string"
+        },
+        "State": {
+          "type": "string"
+        },
+        "ZipCode": {
+          "type": "string"
+        }
+      },
+      "xml": {
+        "name": "MemberCreateDto"
+      },
+      "type": "object"
+    },
+    "MemberUserDefinedDto": {
+      "properties": {
+        "UserDefinedFieldId": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "Value": {
+          "type": "string"
+        }
+      },
+      "xml": {
+        "name": "MemberUserDefinedDto"
+      },
+      "type": "object"
+    },
+    "GenericEnterpriseApiResponseOfMemberCreateResponseDto": {
+      "properties": {
+        "ErrorMessage": {
+          "type": "string"
+        },
+        "Data": {
+          "$ref": "#/definitions/MemberCreateResponseDto"
+        },
+        "IsSuccessStatusCode": {
+          "type": "boolean"
+        }
+      },
+      "xml": {
+        "name": "GenericEnterpriseApiResponse`1"
+      },
+      "type": "object"
+    },
+    "MemberCreateResponseDto": {
+      "properties": {
+        "OrganizationMemberId": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "OrganizationMemberFamilyId": {
+          "type": "integer",
+          "format": "int64"
+        }
+      },
+      "xml": {
+        "name": "MemberCreateResponseDto"
+      },
+      "type": "object"
+    },
+    "MemberUpdateDto": {
+      "required": [
+        "FirstName",
+        "LastName"
+      ],
+      "properties": {
+        "FamilyRole": {
+          "type": "string",
+          "enum": [
+            "Primary",
+            "Spouse",
+            "OtherAdult",
+            "Child"
+          ]
+        },
+        "AllowChildToLoginAndUseBookingPrivileges": {
+          "type": "boolean"
+        },
+        "CustomFields": {
+          "items": {
+            "$ref": "#/definitions/MemberUserDefinedDto"
+          },
+          "xml": {
+            "name": "MemberUserDefinedDto",
+            "wrapped": true
+          },
+          "type": "array"
+        },
+        "OrganizationMemberId": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "FirstName": {
+          "type": "string"
+        },
+        "LastName": {
+          "type": "string"
+        },
+        "Email": {
+          "type": "string"
+        },
+        "Username": {
+          "type": "string"
+        },
+        "MemberNumber": {
+          "type": "string"
+        },
+        "PhoneNumber": {
+          "type": "string"
+        },
+        "Gender": {
+          "type": "string"
+        },
+        "DateOfBirth": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "Note": {
+          "type": "string"
+        },
+        "Address": {
+          "type": "string"
+        },
+        "City": {
+          "type": "string"
+        },
+        "State": {
+          "type": "string"
+        },
+        "ZipCode": {
+          "type": "string"
+        }
+      },
+      "xml": {
+        "name": "MemberUpdateDto"
+      },
+      "type": "object"
+    },
+    "DetachMemberFromFamilyDto": {
+      "properties": {
+        "OrganizationMemberId": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "OrganizationFamilyMemberId": {
+          "type": "integer",
+          "format": "int64"
+        }
+      },
+      "xml": {
+        "name": "DetachMemberFromFamilyDto"
+      },
+      "type": "object"
+    },
+    "GenericEnterpriseApiResponseOfMemberDetachFromFamilyResponseDto": {
+      "properties": {
+        "ErrorMessage": {
+          "type": "string"
+        },
+        "Data": {
+          "$ref": "#/definitions/MemberDetachFromFamilyResponseDto"
+        },
+        "IsSuccessStatusCode": {
+          "type": "boolean"
+        }
+      },
+      "xml": {
+        "name": "GenericEnterpriseApiResponse`1"
+      },
+      "type": "object"
+    },
+    "MemberDetachFromFamilyResponseDto": {
+      "properties": {
+        "OrganizationMemberId": {
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      "xml": {
+        "name": "MemberDetachFromFamilyResponseDto"
+      },
+      "type": "object"
+    },
+    "ChangeOrganizationMemberFamilyDto": {
+      "properties": {
+        "OrganizationMemberId": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "FromOrganizationFamilyMemberId": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "ToOrganizationFamilyMemberId": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "FamilyRole": {
+          "type": "string",
+          "enum": [
+            "Primary",
+            "Spouse",
+            "OtherAdult",
+            "Child"
+          ]
+        }
+      },
+      "xml": {
+        "name": "ChangeOrganizationMemberFamilyDto"
+      },
+      "type": "object"
+    },
+    "GenericEnterpriseApiResponseOfMemberSso": {
+      "properties": {
+        "ErrorMessage": {
+          "type": "string"
+        },
+        "Data": {
+          "$ref": "#/definitions/MemberSso"
+        },
+        "IsSuccessStatusCode": {
+          "type": "boolean"
+        }
+      },
+      "xml": {
+        "name": "GenericEnterpriseApiResponse`1"
+      },
+      "type": "object"
+    },
+    "MemberSso": {
+      "properties": {
+        "SsoUrl": {
+          "type": "string"
+        }
+      },
+      "xml": {
+        "name": "MemberSso"
+      },
+      "type": "object"
+    },
+    "GenericEnterpriseApiResponseOfListOfApiDataUrl": {
+      "properties": {
+        "ErrorMessage": {
+          "type": "string"
+        },
+        "Data": {
+          "items": {
+            "$ref": "#/definitions/ApiDataUrl"
+          },
+          "xml": {
+            "name": "ApiDataUrl",
+            "wrapped": true
+          },
+          "type": "array"
+        },
+        "IsSuccessStatusCode": {
+          "type": "boolean"
+        }
+      },
+      "xml": {
+        "name": "GenericEnterpriseApiResponse`1"
+      },
+      "type": "object"
+    },
+    "ApiDataUrl": {
+      "properties": {
+        "ExpiresOnUtc": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "Url": {
+          "type": "string"
+        }
+      },
+      "xml": {
+        "name": "ApiDataUrl"
+      },
+      "type": "object"
+    },
+    "GenericEnterpriseApiResponseOfIListOfBookingInfoDto": {
+      "properties": {
+        "ErrorMessage": {
+          "type": "string"
+        },
+        "Data": {
+          "items": {
+            "$ref": "#/definitions/BookingInfoDto"
+          },
+          "xml": {
+            "name": "BookingInfoDto",
+            "wrapped": true
+          },
+          "type": "array"
+        },
+        "IsSuccessStatusCode": {
+          "type": "boolean"
+        }
+      },
+      "xml": {
+        "name": "GenericEnterpriseApiResponse`1"
+      },
+      "type": "object"
+    },
+    "BookingInfoDto": {
+      "properties": {
+        "Id": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "TypeName": {
+          "type": "string"
+        },
+        "Start": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "End": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "IsEvent": {
+          "type": "boolean"
+        },
+        "EventName": {
+          "type": "string"
+        },
+        "Courts": {
+          "type": "string"
+        },
+        "PlayerNames": {
+          "type": "string"
+        }
+      },
+      "xml": {
+        "name": "BookingInfoDto"
+      },
+      "type": "object"
+    },
+    "FamilyMembershipCancellationRequestDto": {
+      "properties": {
+        "OrganizationMemberFamilyId": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "Reason": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "EndingDate": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "xml": {
+        "name": "FamilyMembershipCancellationRequestDto"
+      },
+      "type": "object"
+    },
+    "FamilyMembershipSuspendRequestDto": {
+      "properties": {
+        "OrganizationMemberFamilyId": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "Reason": {
+          "type": "string",
+          "maxLength": 1000
+        }
+      },
+      "xml": {
+        "name": "FamilyMembershipSuspendRequestDto"
+      },
+      "type": "object"
+    },
+    "FamilyMembershipReactivateRequestDto": {
+      "properties": {
+        "OrganizationMemberFamilyId": {
+          "type": "integer",
+          "format": "int64"
+        }
+      },
+      "xml": {
+        "name": "FamilyMembershipReactivateRequestDto"
+      },
+      "type": "object"
+    },
+    "MemberMembershipCancellationRequestDto": {
+      "properties": {
+        "OrganizationMemberId": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "Reason": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "EndingDate": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "xml": {
+        "name": "MemberMembershipCancellationRequestDto"
+      },
+      "type": "object"
+    },
+    "MemberMembershipSuspendRequestDto": {
+      "properties": {
+        "OrganizationMemberId": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "Reason": {
+          "type": "string",
+          "maxLength": 1000
+        }
+      },
+      "xml": {
+        "name": "MemberMembershipSuspendRequestDto"
+      },
+      "type": "object"
+    },
+    "MemberMembershipReactivateRequestDto": {
+      "properties": {
+        "OrganizationMemberId": {
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      "xml": {
+        "name": "MemberMembershipReactivateRequestDto"
+      },
+      "type": "object"
+    },
+    "GenericEnterpriseApiResponseOfListOfMemberCustomFieldInfoDto": {
+      "properties": {
+        "ErrorMessage": {
+          "type": "string"
+        },
+        "Data": {
+          "items": {
+            "$ref": "#/definitions/MemberCustomFieldInfoDto"
+          },
+          "xml": {
+            "name": "MemberCustomFieldInfoDto",
+            "wrapped": true
+          },
+          "type": "array"
+        },
+        "IsSuccessStatusCode": {
+          "type": "boolean"
+        }
+      },
+      "xml": {
+        "name": "GenericEnterpriseApiResponse`1"
+      },
+      "type": "object"
+    },
+    "MemberCustomFieldInfoDto": {
+      "required": [
+        "Label"
+      ],
+      "properties": {
+        "Type": {
+          "type": "string"
+        },
+        "Id": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "Label": {
+          "type": "string"
+        },
+        "Options": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "xml": {
+        "name": "MemberCustomFieldInfoDto"
+      },
+      "type": "object"
+    },
+    "MemberCustomFieldCreateDto": {
+      "required": [
+        "Type",
+        "Label"
+      ],
+      "properties": {
+        "Type": {
+          "type": "string"
+        },
+        "Label": {
+          "type": "string"
+        },
+        "Options": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "xml": {
+        "name": "MemberCustomFieldCreateDto"
+      },
+      "type": "object"
+    },
+    "GenericEnterpriseApiResponseOfMemberCustomFieldCreateResponse": {
+      "properties": {
+        "ErrorMessage": {
+          "type": "string"
+        },
+        "Data": {
+          "$ref": "#/definitions/MemberCustomFieldCreateResponse"
+        },
+        "IsSuccessStatusCode": {
+          "type": "boolean"
+        }
+      },
+      "xml": {
+        "name": "GenericEnterpriseApiResponse`1"
+      },
+      "type": "object"
+    },
+    "MemberCustomFieldCreateResponse": {
+      "properties": {
+        "UserDefinedFieldId": {
+          "type": "integer",
+          "format": "int64"
+        }
+      },
+      "xml": {
+        "name": "MemberCustomFieldCreateResponse"
+      },
+      "type": "object"
+    },
+    "MemberCustomFieldUpdateDto": {
+      "required": [
+        "Label"
+      ],
+      "properties": {
+        "Id": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "Label": {
+          "type": "string"
+        },
+        "Options": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "xml": {
+        "name": "MemberCustomFieldUpdateDto"
+      },
+      "type": "object"
+    },
+    "GenericEnterpriseApiResponseOfListOfEventCategoryApiInfoDto": {
+      "properties": {
+        "ErrorMessage": {
+          "type": "string"
+        },
+        "Data": {
+          "items": {
+            "$ref": "#/definitions/EventCategoryApiInfoDto"
+          },
+          "xml": {
+            "name": "EventCategoryApiInfoDto",
+            "wrapped": true
+          },
+          "type": "array"
+        },
+        "IsSuccessStatusCode": {
+          "type": "boolean"
+        }
+      },
+      "xml": {
+        "name": "GenericEnterpriseApiResponse`1"
+      },
+      "type": "object"
+    },
+    "EventCategoryApiInfoDto": {
+      "properties": {
+        "Id": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "Name": {
+          "type": "string"
+        },
+        "BackgroundColor": {
+          "type": "string"
+        },
+        "TextColor": {
+          "type": "string"
+        },
+        "IsPublic": {
+          "type": "boolean"
+        }
+      },
+      "xml": {
+        "name": "EventCategoryApiInfoDto"
+      },
+      "type": "object"
+    },
+    "GenericEnterpriseApiResponseOfListOfEventApiInfoDto": {
+      "properties": {
+        "ErrorMessage": {
+          "type": "string"
+        },
+        "Data": {
+          "items": {
+            "$ref": "#/definitions/EventApiInfoDto"
+          },
+          "xml": {
+            "name": "EventApiInfoDto",
+            "wrapped": true
+          },
+          "type": "array"
+        },
+        "IsSuccessStatusCode": {
+          "type": "boolean"
+        }
+      },
+      "xml": {
+        "name": "GenericEnterpriseApiResponse`1"
+      },
+      "type": "object"
+    },
+    "EventApiInfoDto": {
+      "properties": {
+        "EventId": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "EventName": {
+          "type": "string"
+        },
+        "EventCategoryId": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "EventCategoryName": {
+          "type": "string"
+        },
+        "StartDateTime": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "EndDateTime": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "ReservationId": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "BackgroundColor": {
+          "type": "string"
+        },
+        "TextColor": {
+          "type": "string"
+        },
+        "IsRegistered": {
+          "type": "boolean"
+        },
+        "SsoUrl": {
+          "type": "string"
+        },
+        "ImageUrl": {
+          "type": "string"
+        },
+        "MaxRegistrants": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "RegisteredCount": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "PriceInfo": {
+          "items": {
+            "$ref": "#/definitions/EventApiPriceInfoDto"
+          },
+          "readOnly": true,
+          "xml": {
+            "name": "EventApiPriceInfoDto",
+            "wrapped": true
+          },
+          "type": "array"
+        },
+        "RatingRestrictions": {
+          "items": {
+            "$ref": "#/definitions/EventApiRatingRestrictionInfoDto"
+          },
+          "readOnly": true,
+          "xml": {
+            "name": "EventApiRatingRestrictionInfoDto",
+            "wrapped": true
+          },
+          "type": "array"
+        },
+        "TagsInfo": {
+          "items": {
+            "$ref": "#/definitions/EventApiEventTagInfo"
+          },
+          "readOnly": true,
+          "xml": {
+            "name": "EventApiEventTagInfo",
+            "wrapped": true
+          },
+          "type": "array"
+        }
+      },
+      "xml": {
+        "name": "EventApiInfoDto"
+      },
+      "type": "object"
+    },
+    "EventApiPriceInfoDto": {
+      "properties": {
+        "MembershipTypeName": {
+          "type": "string"
+        },
+        "DailyPrice": {
+          "type": "number",
+          "format": "double"
+        },
+        "EntireEventPrice": {
+          "type": "number",
+          "format": "double"
+        }
+      },
+      "xml": {
+        "name": "EventApiPriceInfoDto"
+      },
+      "type": "object"
+    },
+    "EventApiRatingRestrictionInfoDto": {
+      "properties": {
+        "CategoryName": {
+          "type": "string"
+        },
+        "SystemName": {
+          "type": "string"
+        },
+        "MinSingles": {
+          "type": "number",
+          "format": "double"
+        },
+        "MaxSingles": {
+          "type": "number",
+          "format": "double"
+        },
+        "MinDoubles": {
+          "type": "number",
+          "format": "double"
+        },
+        "MaxDoubles": {
+          "type": "number",
+          "format": "double"
+        },
+        "AllowedRatingNames": {
+          "type": "string"
+        }
+      },
+      "xml": {
+        "name": "EventApiRatingRestrictionInfoDto"
+      },
+      "type": "object"
+    },
+    "EventApiEventTagInfo": {
+      "properties": {
+        "Name": {
+          "type": "string"
+        },
+        "TextColor": {
+          "type": "string"
+        },
+        "BackgroundColor": {
+          "type": "string"
+        }
+      },
+      "xml": {
+        "name": "EventApiEventTagInfo"
+      },
+      "type": "object"
+    },
+    "GenericEnterpriseApiResponseOfIListOfReservationReportDataRowDto": {
+      "properties": {
+        "ErrorMessage": {
+          "type": "string"
+        },
+        "Data": {
+          "items": {
+            "$ref": "#/definitions/ReservationReportDataRowDto"
+          },
+          "xml": {
+            "name": "ReservationReportDataRowDto",
+            "wrapped": true
+          },
+          "type": "array"
+        },
+        "IsSuccessStatusCode": {
+          "type": "boolean"
+        }
+      },
+      "xml": {
+        "name": "GenericEnterpriseApiResponse`1"
+      },
+      "type": "object"
+    },
+    "ReservationReportDataRowDto": {
+      "properties": {
+        "Id": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "ReservationTypeId": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "ReservationTypeName": {
+          "type": "string"
+        },
+        "Courts": {
+          "type": "string"
+        },
+        "Instructors": {
+          "type": "string"
+        },
+        "IsLesson": {
+          "type": "boolean"
+        },
+        "StartTime": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "EndTime": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "CreatedOnUtc": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "UpdatedOnUtc": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "CancelledOn": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "Players": {
+          "items": {
+            "$ref": "#/definitions/ReservationReportPlayerRowDto"
+          },
+          "readOnly": true,
+          "xml": {
+            "name": "ReservationReportPlayerRowDto",
+            "wrapped": true
+          },
+          "type": "array"
+        },
+        "UserDefinedFields": {
+          "items": {
+            "$ref": "#/definitions/GenericUserDefinedFieldDto"
+          },
+          "readOnly": true,
+          "xml": {
+            "name": "GenericUserDefinedFieldDto",
+            "wrapped": true
+          },
+          "type": "array"
+        }
+      },
+      "xml": {
+        "name": "ReservationReportDataRowDto"
+      },
+      "type": "object"
+    },
+    "ReservationReportPlayerRowDto": {
+      "properties": {
+        "OrganizationMemberId": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "FirstName": {
+          "type": "string"
+        },
+        "LastName": {
+          "type": "string"
+        },
+        "Email": {
+          "type": "string"
+        },
+        "Phone": {
+          "type": "string"
+        },
+        "PriceToPay": {
+          "type": "number",
+          "format": "double"
+        },
+        "PaidAmount": {
+          "type": "number",
+          "format": "double"
+        },
+        "UnsubscribeFromMarketingEmails": {
+          "type": "boolean"
+        },
+        "UnsubscribeFromMarketingTextAlerts": {
+          "type": "boolean"
+        },
+        "MembershipTypeId": {
+          "type": "integer",
+          "format": "int64"
+        }
+      },
+      "xml": {
+        "name": "ReservationReportPlayerRowDto"
+      },
+      "type": "object"
+    },
+    "GenericUserDefinedFieldDto": {
+      "properties": {
+        "Value": {
+          "type": "string"
+        },
+        "UdfId": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "OrderIndex": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "Label": {
+          "type": "string"
+        }
+      },
+      "xml": {
+        "name": "GenericUserDefinedFieldDto"
+      },
+      "type": "object"
+    },
+    "GenericEnterpriseApiResponseOfIListOfRegistrationMembersWhoIsHereTodayDto": {
+      "properties": {
+        "ErrorMessage": {
+          "type": "string"
+        },
+        "Data": {
+          "items": {
+            "$ref": "#/definitions/RegistrationMembersWhoIsHereTodayDto"
+          },
+          "xml": {
+            "name": "RegistrationMembersWhoIsHereTodayDto",
+            "wrapped": true
+          },
+          "type": "array"
+        },
+        "IsSuccessStatusCode": {
+          "type": "boolean"
+        }
+      },
+      "xml": {
+        "name": "GenericEnterpriseApiResponse`1"
+      },
+      "type": "object"
+    },
+    "RegistrationMembersWhoIsHereTodayDto": {
+      "properties": {
+        "OrganizationMemberId": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "MemberFirstName": {
+          "type": "string"
+        },
+        "MemberLastName": {
+          "type": "string"
+        },
+        "MemberEmail": {
+          "type": "string"
+        },
+        "StartDateTime": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "EndDateTime": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "CreatedOnUtc": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "IsCancelled": {
+          "type": "boolean"
+        },
+        "IsApproved": {
+          "type": "boolean"
+        },
+        "CancelledOnUtc": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "ReservationMemberId": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "CourtData": {
+          "items": {
+            "$ref": "#/definitions/RegistrationMembersWhoIsHereTodayCourtDto"
+          },
+          "readOnly": true,
+          "xml": {
+            "name": "RegistrationMembersWhoIsHereTodayCourtDto",
+            "wrapped": true
+          },
+          "type": "array"
+        },
+        "BookingType": {
+          "type": "string"
+        },
+        "EventName": {
+          "type": "string"
+        },
+        "TypeName": {
+          "type": "string"
+        },
+        "ReservationId": {
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      "xml": {
+        "name": "RegistrationMembersWhoIsHereTodayDto"
+      },
+      "type": "object"
+    },
+    "RegistrationMembersWhoIsHereTodayCourtDto": {
+      "properties": {
+        "CourtId": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "CourtName": {
+          "type": "string"
+        },
+        "CourtTypeName": {
+          "type": "string"
+        }
+      },
+      "xml": {
+        "name": "RegistrationMembersWhoIsHereTodayCourtDto"
+      },
+      "type": "object"
+    },
+    "GenericEnterpriseApiResponseOfListOfRevenueRecognitionItemDto": {
+      "properties": {
+        "ErrorMessage": {
+          "type": "string"
+        },
+        "Data": {
+          "items": {
+            "$ref": "#/definitions/RevenueRecognitionItemDto"
+          },
+          "xml": {
+            "name": "RevenueRecognitionItemDto",
+            "wrapped": true
+          },
+          "type": "array"
+        },
+        "IsSuccessStatusCode": {
+          "type": "boolean"
+        }
+      },
+      "xml": {
+        "name": "GenericEnterpriseApiResponse`1"
+      },
+      "type": "object"
+    },
+    "RevenueRecognitionItemDto": {
+      "properties": {
+        "FeeCategory": {
+          "type": "string"
+        },
+        "Subtotal": {
+          "type": "number",
+          "format": "double"
+        },
+        "TaxTotal": {
+          "type": "number",
+          "format": "double"
+        },
+        "Total": {
+          "type": "number",
+          "format": "double"
+        },
+        "PaymentType": {
+          "type": "string"
+        },
+        "StartDateTime": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "EndDateTime": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "PaidDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "OrganizationMemberId": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "MemberFirstName": {
+          "type": "string"
+        },
+        "MemberLastName": {
+          "type": "string"
+        },
+        "Description": {
+          "type": "string"
+        },
+        "AdditionalDates": {
+          "items": {
+            "$ref": "#/definitions/RevenueRecognitionItemDtoDates"
+          },
+          "xml": {
+            "name": "RevenueRecognitionItemDtoDates",
+            "wrapped": true
+          },
+          "type": "array"
+        },
+        "FeeId": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "PaymentId": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "RelationId": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "TransactionType": {
+          "type": "string"
+        },
+        "PackageInfo": {
+          "$ref": "#/definitions/RevenueRecognitionPackageInfo"
+        }
+      },
+      "xml": {
+        "name": "RevenueRecognitionItemDto"
+      },
+      "type": "object"
+    },
+    "RevenueRecognitionItemDtoDates": {
+      "properties": {
+        "StartDateTime": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "EndDateTime": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "xml": {
+        "name": "RevenueRecognitionItemDtoDates"
+      },
+      "type": "object"
+    },
+    "RevenueRecognitionPackageInfo": {
+      "properties": {
+        "PackageName": {
+          "type": "string"
+        },
+        "TotalPunches": {
+          "type": "number",
+          "format": "double"
+        },
+        "PackagePrice": {
+          "type": "number",
+          "format": "double"
+        }
+      },
+      "xml": {
+        "name": "RevenueRecognitionPackageInfo"
+      },
+      "type": "object"
+    },
+    "GenericEnterpriseApiResponseOfListOfTransactionApiInfoDto": {
+      "properties": {
+        "ErrorMessage": {
+          "type": "string"
+        },
+        "Data": {
+          "items": {
+            "$ref": "#/definitions/TransactionApiInfoDto"
+          },
+          "xml": {
+            "name": "TransactionApiInfoDto",
+            "wrapped": true
+          },
+          "type": "array"
+        },
+        "IsSuccessStatusCode": {
+          "type": "boolean"
+        }
+      },
+      "xml": {
+        "name": "GenericEnterpriseApiResponse`1"
+      },
+      "type": "object"
+    },
+    "TransactionApiInfoDto": {
+      "properties": {
+        "TransactionId": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "TransactionType": {
+          "type": "string"
+        },
+        "TransactionDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "Subtotal": {
+          "type": "number",
+          "format": "double"
+        },
+        "TaxTotal": {
+          "type": "number",
+          "format": "double"
+        },
+        "Total": {
+          "type": "number",
+          "format": "double"
+        },
+        "UnpaidAmount": {
+          "type": "number",
+          "format": "double"
+        },
+        "PainOn": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "PaymentType": {
+          "type": "string"
+        },
+        "Category": {
+          "type": "string"
+        },
+        "ReservationStart": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "ReservationEnd": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "Instructors": {
+          "type": "string"
+        },
+        "OrganizationMemberId": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "OrganizationFirstName": {
+          "type": "string"
+        },
+        "OrganizationLastName": {
+          "type": "string"
+        },
+        "OrganizationMemberEmail": {
+          "type": "string"
+        },
+        "OrganizationMemberPhone": {
+          "type": "string"
+        },
+        "AccountCreationDate": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "xml": {
+        "name": "TransactionApiInfoDto"
+      },
+      "type": "object"
+    },
+    "GenericEnterpriseApiResponseOfEnterpriseSalesSummaryReportDetailed": {
+      "properties": {
+        "ErrorMessage": {
+          "type": "string"
+        },
+        "Data": {
+          "$ref": "#/definitions/EnterpriseSalesSummaryReportDetailed"
+        },
+        "IsSuccessStatusCode": {
+          "type": "boolean"
+        }
+      },
+      "xml": {
+        "name": "GenericEnterpriseApiResponse`1"
+      },
+      "type": "object"
+    },
+    "EnterpriseSalesSummaryReportDetailed": {
+      "properties": {
+        "Start": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "End": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "OrganizationId": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "OrganizationName": {
+          "type": "string"
+        },
+        "DetailedRows": {
+          "items": {
+            "$ref": "#/definitions/EnterpriseSalesSummaryDetailedReportRow"
+          },
+          "xml": {
+            "name": "EnterpriseSalesSummaryDetailedReportRow",
+            "wrapped": true
+          },
+          "type": "array"
+        }
+      },
+      "xml": {
+        "name": "EnterpriseSalesSummaryReportDetailed"
+      },
+      "type": "object"
+    },
+    "EnterpriseSalesSummaryDetailedReportRow": {
+      "properties": {
+        "FeeCategoryName": {
+          "type": "string"
+        },
+        "ItemName": {
+          "type": "string"
+        },
+        "RevenueCategoryName": {
+          "type": "string"
+        },
+        "Amount": {
+          "type": "number",
+          "format": "double"
+        },
+        "AmountWithNoTax": {
+          "type": "number",
+          "format": "double"
+        },
+        "TaxTotal": {
+          "type": "number",
+          "format": "double"
+        },
+        "OrgMemberId": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "OrgMemberFamilyId": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "MemberFullName": {
+          "type": "string"
+        },
+        "MembershipName": {
+          "type": "string"
+        },
+        "Start": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "End": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "CourtLabels": {
+          "type": "string"
+        },
+        "InstructorNames": {
+          "type": "string"
+        },
+        "PaymentType": {
+          "type": "string"
+        },
+        "TransactionType": {
+          "type": "string"
+        },
+        "TransactionId": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "TransactionDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "PaidDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "FamilyName": {
+          "type": "string"
+        },
+        "ItemCost": {
+          "type": "number",
+          "format": "double"
+        }
+      },
+      "xml": {
+        "name": "EnterpriseSalesSummaryDetailedReportRow"
+      },
+      "type": "object"
+    },
+    "GenericEnterpriseApiResponseOfIListOfEventRegistrationApiDataRowDto": {
+      "properties": {
+        "ErrorMessage": {
+          "type": "string"
+        },
+        "Data": {
+          "items": {
+            "$ref": "#/definitions/EventRegistrationApiDataRowDto"
+          },
+          "xml": {
+            "name": "EventRegistrationApiDataRowDto",
+            "wrapped": true
+          },
+          "type": "array"
+        },
+        "IsSuccessStatusCode": {
+          "type": "boolean"
+        }
+      },
+      "xml": {
+        "name": "GenericEnterpriseApiResponse`1"
+      },
+      "type": "object"
+    },
+    "EventRegistrationApiDataRowDto": {
+      "properties": {
+        "EventId": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "EventName": {
+          "type": "string"
+        },
+        "IsTeamEvent": {
+          "type": "boolean"
+        },
+        "EventCategoryId": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "EventCategoryName": {
+          "type": "string"
+        },
+        "EventDateId": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "StartTime": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "EndTime": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "OrganizationMemberId": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "FirstName": {
+          "type": "string"
+        },
+        "LastName": {
+          "type": "string"
+        },
+        "Email": {
+          "type": "string"
+        },
+        "Phone": {
+          "type": "string"
+        },
+        "PriceToPay": {
+          "type": "number",
+          "format": "double"
+        },
+        "PaidAmount": {
+          "type": "number",
+          "format": "double"
+        },
+        "UnsubscribeFromMarketingEmails": {
+          "type": "boolean"
+        },
+        "UnsubscribeFromMarketingTextAlerts": {
+          "type": "boolean"
+        },
+        "SignedUpOnUtc": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "CancelledOnUtc": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "xml": {
+        "name": "EventRegistrationApiDataRowDto"
+      },
+      "type": "object"
+    },
+    "GenericEnterpriseApiResponseOfIListOfAttendanceApiDto": {
+      "properties": {
+        "ErrorMessage": {
+          "type": "string"
+        },
+        "Data": {
+          "items": {
+            "$ref": "#/definitions/AttendanceApiDto"
+          },
+          "xml": {
+            "name": "AttendanceApiDto",
+            "wrapped": true
+          },
+          "type": "array"
+        },
+        "IsSuccessStatusCode": {
+          "type": "boolean"
+        }
+      },
+      "xml": {
+        "name": "GenericEnterpriseApiResponse`1"
+      },
+      "type": "object"
+    },
+    "AttendanceApiDto": {
+      "properties": {
+        "Id": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "DateTime": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "InputMethod": {
+          "type": "string",
+          "enum": [
+            "Scan",
+            "Manual",
+            "AdminManual"
+          ]
+        },
+        "InputMethodDisplay": {
+          "readOnly": true,
+          "type": "string"
+        },
+        "ScannedByFullName": {
+          "type": "string"
+        },
+        "MemberFirstName": {
+          "type": "string"
+        },
+        "MemberLastName": {
+          "type": "string"
+        },
+        "MemberFullName": {
+          "readOnly": true,
+          "type": "string"
+        },
+        "OrganizationMemberId": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "MemberEmail": {
+          "type": "string"
+        },
+        "UiCulture": {
+          "type": "string"
+        },
+        "TimeZone": {
+          "type": "string"
+        },
+        "DateTimeDisplay": {
+          "readOnly": true,
+          "type": "string"
+        },
+        "KioskName": {
+          "type": "string"
+        },
+        "MembershipName": {
+          "type": "string"
+        },
+        "FamilyRole": {
+          "type": "string",
+          "enum": [
+            "Primary",
+            "Spouse",
+            "OtherAdult",
+            "Child"
+          ]
+        },
+        "FamilyRoleDisplay": {
+          "readOnly": true,
+          "type": "string"
+        },
+        "MembershipNumber": {
+          "type": "string"
+        }
+      },
+      "xml": {
+        "name": "AttendanceApiDto"
+      },
+      "type": "object"
+    },
+    "GenericEnterpriseApiResponseOfIListOfCheckinReportRowDto": {
+      "properties": {
+        "ErrorMessage": {
+          "type": "string"
+        },
+        "Data": {
+          "items": {
+            "$ref": "#/definitions/CheckinReportRowDto"
+          },
+          "xml": {
+            "name": "CheckinReportRowDto",
+            "wrapped": true
+          },
+          "type": "array"
+        },
+        "IsSuccessStatusCode": {
+          "type": "boolean"
+        }
+      },
+      "xml": {
+        "name": "GenericEnterpriseApiResponse`1"
+      },
+      "type": "object"
+    },
+    "CheckinReportRowDto": {
+      "properties": {
+        "MemberNumber": {
+          "type": "string"
+        },
+        "MemberFirstName": {
+          "type": "string"
+        },
+        "MemberLastName": {
+          "type": "string"
+        },
+        "CheckinDateTime": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "RegistrationTypeDisplay": {
+          "type": "string"
+        },
+        "EventName": {
+          "type": "string"
+        },
+        "ReservationDateTimeDisplay": {
+          "type": "string"
+        },
+        "CheckInType": {
+          "type": "string"
+        },
+        "CheckedinByName": {
+          "type": "string"
+        },
+        "CheckInStatusName": {
+          "type": "string"
+        },
+        "IsGuest": {
+          "type": "string"
+        },
+        "Type": {
+          "type": "string"
+        },
+        "RegisteredOnDateTimeDisplay": {
+          "type": "string"
+        },
+        "ReservationStartDateTime": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "ReservationEndDateTime": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "xml": {
+        "name": "CheckinReportRowDto"
+      },
+      "type": "object"
+    },
+    "GenericEnterpriseApiResponseOfWebSiteGeneralSettingsApiInfoDto": {
+      "properties": {
+        "ErrorMessage": {
+          "type": "string"
+        },
+        "Data": {
+          "$ref": "#/definitions/WebSiteGeneralSettingsApiInfoDto"
+        },
+        "IsSuccessStatusCode": {
+          "type": "boolean"
+        }
+      },
+      "xml": {
+        "name": "GenericEnterpriseApiResponse`1"
+      },
+      "type": "object"
+    },
+    "WebSiteGeneralSettingsApiInfoDto": {
+      "properties": {
+        "Id": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "BaseBackgroundColor": {
+          "type": "string"
+        },
+        "BaseTextColor": {
+          "type": "string"
+        },
+        "HeaderBackgroundColor": {
+          "type": "string"
+        },
+        "HeaderTextColor": {
+          "type": "string"
+        },
+        "FacebookLink": {
+          "type": "string"
+        },
+        "InstagramLink": {
+          "type": "string"
+        },
+        "CurrentWebsiteLink": {
+          "type": "string"
+        },
+        "HideHoursOfOperations": {
+          "type": "boolean"
+        },
+        "FooterOption": {
+          "readOnly": true,
+          "type": "string"
+        },
+        "AnnouncementViewOption": {
+          "readOnly": true,
+          "type": "string"
+        },
+        "OperationHours": {
+          "items": {
+            "$ref": "#/definitions/OperationsHoursApiDto"
+          },
+          "readOnly": true,
+          "xml": {
+            "name": "OperationsHoursApiDto",
+            "wrapped": true
+          },
+          "type": "array"
+        }
+      },
+      "xml": {
+        "name": "WebSiteGeneralSettingsApiInfoDto"
+      },
+      "type": "object"
+    },
+    "OperationsHoursApiDto": {
+      "properties": {
+        "Day": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "DayName": {
+          "type": "string"
+        },
+        "OpenTime": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "CloseTime": {
+          "type": "integer",
+          "format": "int64"
+        }
+      },
+      "xml": {
+        "name": "OperationsHoursApiDto"
+      },
+      "type": "object"
+    },
+    "GenericEnterpriseApiResponseOfIListOfGlobalAnnouncementApiDto": {
+      "properties": {
+        "ErrorMessage": {
+          "type": "string"
+        },
+        "Data": {
+          "items": {
+            "$ref": "#/definitions/GlobalAnnouncementApiDto"
+          },
+          "xml": {
+            "name": "GlobalAnnouncementApiDto",
+            "wrapped": true
+          },
+          "type": "array"
+        },
+        "IsSuccessStatusCode": {
+          "type": "boolean"
+        }
+      },
+      "xml": {
+        "name": "GenericEnterpriseApiResponse`1"
+      },
+      "type": "object"
+    },
+    "GlobalAnnouncementApiDto": {
+      "properties": {
+        "Id": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "Title": {
+          "type": "string"
+        },
+        "Content": {
+          "type": "string"
+        },
+        "IncludeOnWelcomePage": {
+          "type": "boolean"
+        },
+        "ActiveFromUtc": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "ActiveUntilUtc": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "ActiveFrom": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "ActiveUntil": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "UpdatedOnUtc": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "CreatedOnUtc": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "xml": {
+        "name": "GlobalAnnouncementApiDto"
+      },
+      "type": "object"
+    },
+    "GenericEnterpriseApiResponseOfIListOfOrganizationNewsApiDto": {
+      "properties": {
+        "ErrorMessage": {
+          "type": "string"
+        },
+        "Data": {
+          "items": {
+            "$ref": "#/definitions/OrganizationNewsApiDto"
+          },
+          "xml": {
+            "name": "OrganizationNewsApiDto",
+            "wrapped": true
+          },
+          "type": "array"
+        },
+        "IsSuccessStatusCode": {
+          "type": "boolean"
+        }
+      },
+      "xml": {
+        "name": "GenericEnterpriseApiResponse`1"
+      },
+      "type": "object"
+    },
+    "OrganizationNewsApiDto": {
+      "properties": {
+        "Id": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "Subject": {
+          "type": "string"
+        },
+        "Content": {
+          "type": "string"
+        },
+        "ImageUrl": {
+          "type": "string"
+        },
+        "DisplayType": {
+          "readOnly": true,
+          "type": "string"
+        },
+        "CreatedOn": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "LastUpdatedOn": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "Guid": {
+          "type": "string"
+        },
+        "CategoryId": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "ShortDescription": {
+          "type": "string"
+        },
+        "ActiveFrom": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "ActiveTo": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "CategoryName": {
+          "type": "string"
+        }
+      },
+      "xml": {
+        "name": "OrganizationNewsApiDto"
+      },
+      "type": "object"
+    },
+    "GenericEnterpriseApiResponseOfListOfReservationTypeInfoDto": {
+      "properties": {
+        "ErrorMessage": {
+          "type": "string"
+        },
+        "Data": {
+          "items": {
+            "$ref": "#/definitions/ReservationTypeInfoDto"
+          },
+          "xml": {
+            "name": "ReservationTypeInfoDto",
+            "wrapped": true
+          },
+          "type": "array"
+        },
+        "IsSuccessStatusCode": {
+          "type": "boolean"
+        }
+      },
+      "xml": {
+        "name": "GenericEnterpriseApiResponse`1"
+      },
+      "type": "object"
+    },
+    "ReservationTypeInfoDto": {
+      "properties": {
+        "Id": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "Name": {
+          "type": "string"
+        },
+        "BackgroundColor": {
+          "type": "string"
+        },
+        "TextColor": {
+          "type": "string"
+        },
+        "OrderIndex": {
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      "xml": {
+        "name": "ReservationTypeInfoDto"
+      },
+      "type": "object"
+    },
+    "GenericEnterpriseApiResponseOfListOfCourtApiInfoDto": {
+      "properties": {
+        "ErrorMessage": {
+          "type": "string"
+        },
+        "Data": {
+          "items": {
+            "$ref": "#/definitions/CourtApiInfoDto"
+          },
+          "xml": {
+            "name": "CourtApiInfoDto",
+            "wrapped": true
+          },
+          "type": "array"
+        },
+        "IsSuccessStatusCode": {
+          "type": "boolean"
+        }
+      },
+      "xml": {
+        "name": "GenericEnterpriseApiResponse`1"
+      },
+      "type": "object"
+    },
+    "CourtApiInfoDto": {
+      "properties": {
+        "Id": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "Label": {
+          "type": "string"
+        },
+        "TypeName": {
+          "type": "string"
+        },
+        "OrderIndex": {
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      "xml": {
+        "name": "CourtApiInfoDto"
+      },
+      "type": "object"
+    },
+    "CourtBlockCreateDto": {
+      "properties": {
+        "ReservationTypeId": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "Start": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "End": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "Notes": {
+          "type": "string"
+        },
+        "CourtIds": {
+          "items": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "type": "array"
+        },
+        "IsPrivate": {
+          "type": "boolean"
+        }
+      },
+      "xml": {
+        "name": "CourtBlockCreateDto"
+      },
+      "type": "object"
+    },
+    "GenericEnterpriseApiResponseOfCourtBlockCreateResponse": {
+      "properties": {
+        "ErrorMessage": {
+          "type": "string"
+        },
+        "Data": {
+          "$ref": "#/definitions/CourtBlockCreateResponse"
+        },
+        "IsSuccessStatusCode": {
+          "type": "boolean"
+        }
+      },
+      "xml": {
+        "name": "GenericEnterpriseApiResponse`1"
+      },
+      "type": "object"
+    },
+    "CourtBlockCreateResponse": {
+      "properties": {
+        "ReservationId": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "ErrorMessage": {
+          "type": "string"
+        },
+        "IsSuccessStatusCode": {
+          "type": "boolean"
+        }
+      },
+      "xml": {
+        "name": "CourtBlockCreateResponse"
+      },
+      "type": "object"
+    },
+    "CourtBlockEditDto": {
+      "properties": {
+        "ReservationId": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "ReservationTypeId": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "Start": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "End": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "Notes": {
+          "type": "string"
+        },
+        "CourtIds": {
+          "items": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "type": "array"
+        },
+        "IsPrivate": {
+          "type": "boolean"
+        }
+      },
+      "xml": {
+        "name": "CourtBlockEditDto"
+      },
+      "type": "object"
+    }
+  },
+  "securityDefinitions": {
+    "basic": {
+      "type": "basic",
+      "description": "Basic HTTP Authentication"
+    }
+  },
+  "tags": [
+    {
+      "name": "Membership Type"
+    },
+    {
+      "name": "Family"
+    },
+    {
+      "name": "Member"
+    },
+    {
+      "name": "Family Membership"
+    },
+    {
+      "name": "Member Membership"
+    },
+    {
+      "name": "Member Custom Field"
+    },
+    {
+      "name": "Event Calendar"
+    },
+    {
+      "name": "Public Event"
+    },
+    {
+      "name": "Reservation Report"
+    },
+    {
+      "name": "Revenue Recognition"
+    },
+    {
+      "name": "Transactions"
+    },
+    {
+      "name": "Event Registration Report"
+    },
+    {
+      "name": "Attendance Report"
+    },
+    {
+      "name": "WebSite Settings"
+    },
+    {
+      "name": "Reservation"
+    }
+  ]
+}
