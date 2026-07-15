@@ -1,0 +1,564 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "version": "INTEGRATIONS",
+    "title": "Integrations API",
+    "x-swagger-net-version": "8.4.19.001"
+  },
+  "host": "api.courtreserve.com",
+  "schemes": [
+    "https",
+    "http"
+  ],
+  "paths": {
+    "/api/v1/gotab/validate-key": {
+      "get": {
+        "tags": [
+          "GoTab"
+        ],
+        "summary": "Use this method to validate you API Keys.",
+        "operationId": "GoTab_Validate",
+        "consumes": [],
+        "produces": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "type": "object"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/gotab/balance-check": {
+      "post": {
+        "tags": [
+          "GoTab"
+        ],
+        "summary": "User this service to verify if customer wish such pin code / last name exists.\r\nFee will be created in CourtReserve and attached to the provided account.",
+        "operationId": "GoTab_BalanceCheck",
+        "consumes": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml",
+          "application/x-www-form-urlencoded"
+        ],
+        "produces": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "data",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/GoTabBalanceCheckRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/GenericEnterpriseApiResponseOfGoTabCheckBalanceResponse"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/gotab/pay": {
+      "post": {
+        "tags": [
+          "GoTab"
+        ],
+        "summary": "Use this service to pay or charge a GoTab tab to a member account. Depending on your organization’s settings, the tab will be automatically settled or applied to your account.",
+        "operationId": "GoTab_Pay",
+        "consumes": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml",
+          "application/x-www-form-urlencoded"
+        ],
+        "produces": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "data",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/GoTabPayRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/GenericEnterpriseApiResponseOfGoTabPayResponse"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/gotab/refund": {
+      "post": {
+        "tags": [
+          "GoTab"
+        ],
+        "summary": "Use this service to Refund a GoTab balance, Requires the TransactionId returned on the Pay endpoint.",
+        "operationId": "GoTab_Refund",
+        "consumes": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml",
+          "application/x-www-form-urlencoded"
+        ],
+        "produces": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "data",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/GoTabRefundRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/GenericEnterpriseApiResponseOfGoTabRefundTransactionResponse"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/pourmybeer/validate-key": {
+      "get": {
+        "tags": [
+          "PourMyBev"
+        ],
+        "summary": "Use this method to validate you API Keys.",
+        "operationId": "PourMyBeer_Validate",
+        "consumes": [],
+        "produces": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "type": "object"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/pourmybeer/verify-member": {
+      "post": {
+        "tags": [
+          "PourMyBev"
+        ],
+        "operationId": "PourMyBeer_VerifyMember",
+        "consumes": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml",
+          "application/x-www-form-urlencoded"
+        ],
+        "produces": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "data",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/PourMyBeerVerifyMemberDto"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/GenericEnterpriseApiResponseOfPourMyBeerVerifyMemberApiResponseDto"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/pourmybeer/post-fee": {
+      "post": {
+        "tags": [
+          "PourMyBev"
+        ],
+        "summary": "This endpoint allows posting the fee.",
+        "operationId": "PourMyBeer_PostFee",
+        "consumes": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml",
+          "application/x-www-form-urlencoded"
+        ],
+        "produces": [
+          "application/json",
+          "text/json",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "data",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/PourMyBeerPostFeeRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/GenericEnterpriseApiResponseOfPourMyBeerPostFeeResponse"
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "GoTabBalanceCheckRequest": {
+      "properties": {
+        "customer_last_name": {
+          "type": "string"
+        },
+        "customer_pin": {
+          "type": "string"
+        },
+        "tab_balance_due": {
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      "xml": {
+        "name": "GoTabBalanceCheckRequest"
+      },
+      "type": "object"
+    },
+    "GenericEnterpriseApiResponseOfGoTabCheckBalanceResponse": {
+      "properties": {
+        "ErrorMessage": {
+          "type": "string"
+        },
+        "Data": {
+          "$ref": "#/definitions/GoTabCheckBalanceResponse"
+        },
+        "IsSuccessStatusCode": {
+          "type": "boolean"
+        }
+      },
+      "xml": {
+        "name": "GenericEnterpriseApiResponse`1"
+      },
+      "type": "object"
+    },
+    "GoTabCheckBalanceResponse": {
+      "properties": {
+        "FirstName": {
+          "type": "string"
+        },
+        "LastName": {
+          "type": "string"
+        }
+      },
+      "xml": {
+        "name": "GoTabCheckBalanceResponse"
+      },
+      "type": "object"
+    },
+    "GoTabPayRequest": {
+      "properties": {
+        "tab_url": {
+          "type": "string"
+        },
+        "go_tab_id": {
+          "type": "string"
+        },
+        "line_items": {
+          "items": {
+            "$ref": "#/definitions/GoTabItemsRequestJson"
+          },
+          "xml": {
+            "name": "GoTabItemsRequestJson",
+            "wrapped": true
+          },
+          "type": "array"
+        },
+        "tip_amount": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "customer_last_name": {
+          "type": "string"
+        },
+        "customer_pin": {
+          "type": "string"
+        },
+        "tab_balance_due": {
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      "xml": {
+        "name": "GoTabPayRequest"
+      },
+      "type": "object"
+    },
+    "GoTabItemsRequestJson": {
+      "properties": {
+        "amount": {
+          "type": "number",
+          "format": "double"
+        },
+        "quantity": {
+          "type": "number",
+          "format": "double"
+        },
+        "ItemPrice": {
+          "readOnly": true,
+          "type": "number",
+          "format": "double"
+        },
+        "type": {
+          "type": "string"
+        },
+        "fiscal_day": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "transaction_name": {
+          "type": "string"
+        },
+        "transaction_time": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "xml": {
+        "name": "GoTabItemsRequestJson"
+      },
+      "type": "object"
+    },
+    "GenericEnterpriseApiResponseOfGoTabPayResponse": {
+      "properties": {
+        "ErrorMessage": {
+          "type": "string"
+        },
+        "Data": {
+          "$ref": "#/definitions/GoTabPayResponse"
+        },
+        "IsSuccessStatusCode": {
+          "type": "boolean"
+        }
+      },
+      "xml": {
+        "name": "GenericEnterpriseApiResponse`1"
+      },
+      "type": "object"
+    },
+    "GoTabPayResponse": {
+      "properties": {
+        "transaction_id": {
+          "type": "string"
+        }
+      },
+      "xml": {
+        "name": "GoTabPayResponse"
+      },
+      "type": "object"
+    },
+    "GoTabRefundRequest": {
+      "properties": {
+        "amount_to_refund": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "transaction_id": {
+          "type": "string"
+        }
+      },
+      "xml": {
+        "name": "GoTabRefundRequest"
+      },
+      "type": "object"
+    },
+    "GenericEnterpriseApiResponseOfGoTabRefundTransactionResponse": {
+      "properties": {
+        "ErrorMessage": {
+          "type": "string"
+        },
+        "Data": {
+          "$ref": "#/definitions/GoTabRefundTransactionResponse"
+        },
+        "IsSuccessStatusCode": {
+          "type": "boolean"
+        }
+      },
+      "xml": {
+        "name": "GenericEnterpriseApiResponse`1"
+      },
+      "type": "object"
+    },
+    "GoTabRefundTransactionResponse": {
+      "properties": {
+        "RefundId": {
+          "type": "string"
+        }
+      },
+      "xml": {
+        "name": "GoTabRefundTransactionResponse"
+      },
+      "type": "object"
+    },
+    "PourMyBeerVerifyMemberDto": {
+      "properties": {
+        "qr_code": {
+          "type": "string"
+        }
+      },
+      "xml": {
+        "name": "PourMyBeerVerifyMemberDto"
+      },
+      "type": "object"
+    },
+    "GenericEnterpriseApiResponseOfPourMyBeerVerifyMemberApiResponseDto": {
+      "properties": {
+        "ErrorMessage": {
+          "type": "string"
+        },
+        "Data": {
+          "$ref": "#/definitions/PourMyBeerVerifyMemberApiResponseDto"
+        },
+        "IsSuccessStatusCode": {
+          "type": "boolean"
+        }
+      },
+      "xml": {
+        "name": "GenericEnterpriseApiResponse`1"
+      },
+      "type": "object"
+    },
+    "PourMyBeerVerifyMemberApiResponseDto": {
+      "properties": {
+        "AlcoholPouringPermission": {
+          "type": "boolean"
+        },
+        "MemberName": {
+          "type": "string"
+        }
+      },
+      "xml": {
+        "name": "PourMyBeerVerifyMemberApiResponseDto"
+      },
+      "type": "object"
+    },
+    "PourMyBeerPostFeeRequest": {
+      "properties": {
+        "total_due": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "qr_code": {
+          "type": "string"
+        }
+      },
+      "xml": {
+        "name": "PourMyBeerPostFeeRequest"
+      },
+      "type": "object"
+    },
+    "GenericEnterpriseApiResponseOfPourMyBeerPostFeeResponse": {
+      "properties": {
+        "ErrorMessage": {
+          "type": "string"
+        },
+        "Data": {
+          "$ref": "#/definitions/PourMyBeerPostFeeResponse"
+        },
+        "IsSuccessStatusCode": {
+          "type": "boolean"
+        }
+      },
+      "xml": {
+        "name": "GenericEnterpriseApiResponse`1"
+      },
+      "type": "object"
+    },
+    "PourMyBeerPostFeeResponse": {
+      "properties": {
+        "transaction_id": {
+          "type": "string"
+        },
+        "MemberName": {
+          "type": "string"
+        }
+      },
+      "xml": {
+        "name": "PourMyBeerPostFeeResponse"
+      },
+      "type": "object"
+    }
+  },
+  "securityDefinitions": {
+    "basic": {
+      "type": "basic",
+      "description": "Basic HTTP Authentication"
+    }
+  },
+  "tags": [
+    {
+      "name": "GoTab",
+      "description": "Service responsible for handling GoTab Integration"
+    },
+    {
+      "name": "PourMyBev"
+    }
+  ]
+}
